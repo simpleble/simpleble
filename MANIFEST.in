@@ -215,6 +215,7 @@ include simpleble/src/backends/linux/LocalServiceLinux.cpp
 include simpleble/src/backends/linux/LocalServiceLinux.h
 include simpleble/src/backends/linux/PeripheralLinux.cpp
 include simpleble/src/backends/linux/PeripheralLinux.h
+include simpleble/src/backends/linux/Utils.h
 include simpleble/src/backends/macos/AdapterBaseMacOS.h
 include simpleble/src/backends/macos/AdapterBaseMacOS.mm
 include simpleble/src/backends/macos/AdapterMac.h
