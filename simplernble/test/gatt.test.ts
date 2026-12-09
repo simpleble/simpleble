@@ -1,4 +1,4 @@
-// Uses the GATT layout of PLAIN's default device (docs/extras/plain-backend.md).
+// Uses the GATT layout of PLAIN's default device.
 import { Adapter, SimpleBLEError, type Peripheral } from 'simplernble';
 
 import { assert, once, test, within } from './harness';

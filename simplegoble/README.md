@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/simpleble/simpleble/main/docs/public/simpleBLE-logo.png">
-    <img src="https://raw.githubusercontent.com/simpleble/simpleble/main/docs/public/simpleBLE-logo-dark.png" alt="SimpleBLE" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="https://docs.simpleble.org/simpleBLE-logo.png">
+    <img src="https://docs.simpleble.org/simpleBLE-logo-dark.png" alt="SimpleBLE" width="360">
   </picture>
 </p>
 
@@ -27,7 +27,7 @@ through one API, without cgo.
 - **Commercial support:** Visit [simpleble.org](https://simpleble.org/?utm_source=github&utm_medium=referral&utm_campaign=simplegoble_readme&utm_content=support) or [email us](mailto:contact@simpleble.org) about licensing and professional services.
 - **Community:** Ask questions and share projects in [GitHub Discussions](https://github.com/simpleble/simpleble/discussions).
 - **Dongl:** Prototype and ship with the [official SimpleBLE USB adapter](https://www.simpleble.org/dongl?utm_source=github&utm_medium=referral&utm_campaign=simplegoble_readme&utm_content=support).
-- **Contribute:** Send changes to [simpleble/simpleble](https://github.com/simpleble/simpleble/tree/main/simplegoble); the [publishing guide](https://github.com/simpleble/simpleble/blob/main/docs/extras/simplegoble-publishing.md) covers builds and releases.
+- **Contribute:** Send changes to [simpleble/simpleble](https://github.com/simpleble/simpleble/tree/main/simplegoble).
 
 ## Get started
 

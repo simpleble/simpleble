@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/simpleble/simpleble/main/docs/public/simpleBLE-logo.png">
-    <img src="https://raw.githubusercontent.com/simpleble/simpleble/main/docs/public/simpleBLE-logo-dark.png" alt="SimpleBLE" width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="https://docs.simpleble.org/simpleBLE-logo.png">
+    <img src="https://docs.simpleble.org/simpleBLE-logo-dark.png" alt="SimpleBLE" width="360">
   </picture>
 </p>
 
@@ -28,7 +28,7 @@ To share Bluetooth code with iOS and desktop, use [SimpleKtBLE](https://docs.sim
 - **Documentation:** The [usage guide](https://docs.simpleble.org/simpledroidble/usage?utm_source=github&utm_medium=referral&utm_campaign=simpledroidble_readme&utm_content=support) and [example app](https://github.com/simpleble/simpleble/tree/main/examples/simpleble-android) cover every API.
 - **Commercial support:** Visit [simpleble.org](https://simpleble.org/?utm_source=github&utm_medium=referral&utm_campaign=simpledroidble_readme&utm_content=support) or [email us](mailto:contact@simpleble.org) about licensing and professional services.
 - **Community:** Ask questions and share projects in [GitHub Discussions](https://github.com/simpleble/simpleble/discussions).
-- **Contribute:** Send changes to [simpleble/simpleble](https://github.com/simpleble/simpleble/tree/main/simpledroidble); the [publishing guide](https://github.com/simpleble/simpleble/blob/main/docs/extras/simpledroidble-publishing.md) covers builds and releases.
+- **Contribute:** Send changes to [simpleble/simpleble](https://github.com/simpleble/simpleble/tree/main/simpledroidble).
 
 ## Get started
 

@@ -1,5 +1,5 @@
 // Runs against an addon built with `npm run build:plain`, using the GATT
-// layout of PLAIN's default device (docs/extras/plain-backend.md).
+// layout of PLAIN's default device.
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { after, before, test } from 'node:test';

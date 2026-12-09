@@ -1,9 +1,9 @@
-.. image:: docs/public/simpleBLE-logo-dark.png#gh-light-mode-only
+.. image:: https://docs.simpleble.org/simpleBLE-logo-dark.png#gh-light-mode-only
    :alt: SimpleBLE
    :align: center
    :width: 360px
 
-.. image:: docs/public/simpleBLE-logo.png#gh-dark-mode-only
+.. image:: https://docs.simpleble.org/simpleBLE-logo.png#gh-dark-mode-only
    :alt: SimpleBLE
    :align: center
    :width: 360px

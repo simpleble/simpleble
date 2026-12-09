@@ -1,7 +1,4 @@
----
-title: Changelog
-description: Release history of SimpleBLE and its bindings, listing the new features, bug fixes and breaking changes in each version together with its release date.
----
+# Changelog
 
 All notable changes to this project will be documented in this file.
 

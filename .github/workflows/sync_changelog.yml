@@ -1,0 +1,53 @@
+name: Sync Changelog to Docs
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - CHANGELOG.md
+  workflow_dispatch:
+
+concurrency:
+  group: sync-changelog-to-docs
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout simpleble
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            CHANGELOG.md
+
+      - name: Checkout simpleble/docs
+        uses: actions/checkout@v4
+        with:
+          repository: simpleble/docs
+          ref: main
+          path: docs-repo
+          ssh-key: ${{ secrets.DOCS_DEPLOY_KEY }}
+
+      - name: Sync changelog
+        run: node docs-repo/scripts/sync-changelog.mjs --from CHANGELOG.md
+
+      - name: Commit and push if changed
+        working-directory: docs-repo
+        run: |
+          if git diff --quiet -- content/docs/changelog.mdx; then
+            echo "Changelog is already in sync."
+            exit 0
+          fi
+
+          short_sha="${GITHUB_SHA::8}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add content/docs/changelog.mdx
+          git commit -m "Sync changelog from simpleble/simpleble@${short_sha}"
+          git push origin HEAD:refs/heads/main

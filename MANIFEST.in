@@ -1,5 +1,5 @@
-include .dockerignore
 include AGENTS.md
+include CHANGELOG.md
 include CONTRIBUTING.md
 include Cargo.lock
 include Cargo.toml

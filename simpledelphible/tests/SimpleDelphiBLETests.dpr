@@ -1,4 +1,4 @@
-// Tests of the binding layer against the PLAIN backend's fixture (docs/extras/plain-backend.md).
+// Tests of the binding layer against the PLAIN backend's fixture.
 program SimpleDelphiBLETests;
 
 {$IFDEF FPC}

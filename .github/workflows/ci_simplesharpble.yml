@@ -64,7 +64,7 @@ jobs:
       - name: Adapt README for NuGet
         run: |
           $readme = Get-Content simplesharpble/README.md -Raw
-          $logo = '![SimpleBLE](https://raw.githubusercontent.com/simpleble/simpleble/main/docs/public/simpleble-logo-adaptive.svg)'
+          $logo = '![SimpleBLE](https://docs.simpleble.org/simpleble-logo-adaptive.svg)'
           $readme = $readme -replace '(?s)<p align="center">.*?</p>', $logo
           $readme = $readme.Replace('utm_source=github', 'utm_source=nuget')
           # NOTE: Set-Content rejected -NoNewline on the Windows runner, so the file is written directly.

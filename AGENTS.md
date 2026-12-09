@@ -13,12 +13,20 @@ and ask the maintainer when the intended behavior cannot be established locally.
 
 ## Releases
 
-The release checklist in `docs/content/docs/extras.mdx` has every step with its
-commands, and `docs/extras/` has each binding's packaging and publishing guide.
-Committed versions always end in `-dev`; only the release-prep commit removes
-it. Pushing to `main`, creating a release and deploying the documentation
-publish versions that can't be replaced, so do them only when the maintainer
-asks.
+The release checklist (`content/docs/extras.mdx`) and each binding's
+development, packaging, and publishing guides (`contributing/`) live in the
+sibling `../docs/` repository (`simpleble/docs`). `CHANGELOG.md` in this
+repository is the single source of truth; pushing changes to `main`
+automatically syncs it to `simpleble/docs` via
+`.github/workflows/sync_changelog.yml` (or run `npm run changelog:sync` in
+`../docs/` locally). Committed versions always end in `-dev`; only the
+release-prep commit removes it. Pushing to `main`, creating a release and
+deploying the documentation publish versions that can't be replaced, so do them
+only when the maintainer asks.
+
+`docs/public/` intentionally retains only the three logo files referenced by
+previously published packages; the documentation site itself lives in
+`../docs/`.
 
 ## Validation
 

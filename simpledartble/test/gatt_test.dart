@@ -1,5 +1,5 @@
 // Runs against SimpleBLE's PLAIN backend, using the GATT layout of its default
-// device (docs/extras/plain-backend.md).
+// device.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
