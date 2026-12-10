@@ -40,7 +40,7 @@ long_description = long_description.replace("utm_source=github", "utm_source=pyp
 cmake_options = []
 cmake_options.append(f"-Dpybind11_DIR={pybind11.get_cmake_dir()}")
 if sys.platform == "win32":
-    cmake_options.append("-DCMAKE_SYSTEM_VERSION=10.0.19041.0")
+    cmake_options.append("-DCMAKE_SYSTEM_VERSION=10.0.22621.0")
 elif sys.platform.startswith("darwin"):
     cmake_options.append("-DCMAKE_OSX_DEPLOYMENT_TARGET=15.0")
 cmake_options.append(f"-DPYTHON_EXECUTABLE={sys.executable}")
