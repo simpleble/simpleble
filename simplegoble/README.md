@@ -198,13 +198,12 @@ go get github.com/simpleble/simplegoble@main
 
 ## License
 
-SimpleGoBLE follows the [SimpleBLE license](https://github.com/simpleble/simpleble/blob/main/LICENSE.md),
-the Business Source License 1.1 (BUSL-1.1). It is free for non-commercial use,
-and commercial use needs a commercial license. We offer free commercial licenses
-for small projects and early-stage companies: [email us](mailto:contact@simpleble.org)
-or [leave us a message](https://www.simpleble.org/contact?utm_source=github&utm_medium=referral&utm_campaign=simplegoble_readme&utm_content=license) to discuss your use
-case. Commercial licenses carry no royalties or revenue sharing; see the
-[licensing page](https://docs.simpleble.org/licensing?utm_source=github&utm_medium=referral&utm_campaign=simplegoble_readme&utm_content=license) for terms.
+SimpleGoBLE is licensed under the [Noncommercial Source License 1.0 (NCSL-1.0)](https://github.com/simpleble/simpleble/blob/main/LICENSE.md).
+It is free for personal and community projects, education, open research, and
+evaluation; commercial or operational use requires a commercial license. See
+[pricing](https://www.simpleble.org/pricing?utm_source=github&utm_medium=referral&utm_campaign=simplegoble_readme&utm_content=license)
+or the [licensing page](https://docs.simpleble.org/licensing?utm_source=github&utm_medium=referral&utm_campaign=simplegoble_readme&utm_content=license)
+for details.
 
 ---
 

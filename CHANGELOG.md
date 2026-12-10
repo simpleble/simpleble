@@ -4,11 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.4.1] - 2026-XX-XX
+## [1.5.0] - 2026-XX-XX
 
 **Notes**
 
--
+- **Important: SimpleBLE is now licensed under the Noncommercial Source License 1.0 (NCSL-1.0).** Please review the updated terms in `LICENSE.md`. Previously released versions (`v0.9.0` through `v1.4.0`) remain under BUSL-1.1.
 
 **Added**
 
@@ -16,7 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 **Changed**
 
--
+- (SimpleBLE) Migrated the project license from BUSL-1.1 to NCSL-1.0 and updated license metadata across pkg-config and language bindings.
 
 **Fixed**
 

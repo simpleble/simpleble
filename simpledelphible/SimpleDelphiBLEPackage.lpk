@@ -17,7 +17,7 @@
       </Parsing>
     </CompilerOptions>
     <Description Value="SimpleBLE for Delphi and Free Pascal: Bluetooth Low Energy on Windows, macOS, and Linux."/>
-    <License Value="Business Source License 1.1 (BUSL-1.1)"/>
+    <License Value="Noncommercial Source License 1.0 (NCSL-1.0)"/>
     <Files Count="12">
       <Item1>
         <Filename Value="source/SimpleDelphiBLE.pas"/>

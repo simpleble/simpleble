@@ -1,104 +1,78 @@
-# Business Source License 1.1
+# Noncommercial Source License
 
-## Parameters
+**Version 1.0 (NCSL-1.0)**
 
-**Licensor:** The California Open Source Company LLC
+- **Project:** SimpleBLE and the companion libraries, language bindings, and tools distributed by Licensor under this license (including from https://github.com/simpleble/simpleble, Licensor's other repositories, and package registries)
+- **Copyright:** 2021–2026 The California Open Source Company LLC
+- **Licensor:** The California Open Source Company LLC
+- **Contact:** contact@simpleble.org / https://www.simpleble.org/contact
 
-**Licensed Work:** SimpleBLE and the companion libraries, language bindings and tools that the
-Licensor distributes under this License, in source or binary form and however obtained, including
-from https://github.com/simpleble/simpleble, from the Licensor's other repositories, or from package
-registries. The Licensed Work is (c) The California Open Source Company LLC. Third-party components
-distributed with the Licensed Work remain under the licenses stated in their own files.
+### 1. Definitions
 
-**Additional Use Grant:** You may make production use of the Licensed Work, provided your use is
-Non-Commercial.
+- **Licensor** means the individual or legal entity identified above that grants rights under this license.
+- **Organization** means any business, nonprofit, educational institution, government body, or other legal entity, together with any entity that controls, is controlled by, or is under common control with it, where control means more than 50 percent ownership or the power to direct management. Separate government agencies and independent public university campuses are part of the same Organization only if they also share operational control.
+- **Licensee** means the individual or Organization exercising rights under this license.
+- **Software** means the software, firmware, and accompanying documentation identified in the Project field and released by Licensor under this license, in source or binary form, and any Modifications unless stated otherwise. Components identified under other licenses keep their own terms.
+- **Modification** means any revision, addition, deletion, port, or adaptation made to all or part of the Software. Separate software that calls, links to, or communicates with the Software without copying or adapting it is not a Modification.
+- **Distribution**, or **distribute**, means making a copy of the Software available to any other person or Organization in source, binary, or firmware form. Internal sharing within an Organization is not Distribution, and transfers solely between Licensee and a contractor performing a Permitted Use solely on Licensee’s behalf are not Distribution.
+- **Personal and Community Use** means personal hobby, study, or experimentation, or volunteer noncommercial community projects, conducted independently of any Organization. Voluntary tips, donations, or sponsorships not conditioned on delivering a product, feature, early or priority access, or service remain Personal and Community Use.
+- **Educational Use** means noncommercial teaching, learning, coursework, or thesis work, including standard tuition-funded academic or degree courses at accredited or nonprofit educational institutions. Coursework or thesis work by a student on an employer’s equipment is Educational Use only for the student, not for the employer.
+- **Open Research Use** means noncommercial academic or public-interest research conducted solely for public release of the findings, including work funded by public or noncommercial research grants whose outputs are released publicly.
+- **Evaluation** means internal installation, modification, prototyping, and testing solely to decide whether the Software meets Licensee’s needs, including publishing evaluation findings or benchmarks, without Distribution of the Software.
+- **Permitted Use** means Personal and Community Use, Educational Use, Open Research Use, or Evaluation.
 
-"Non-Commercial" means use that does not contribute, directly or indirectly, to financial gain.
-Examples of Non-Commercial use are personal and hobby projects of individuals, and use by educational
-institutions and by open-source projects that generate no revenue. Use is not Non-Commercial if it
-involves, among other things, incorporating the Licensed Work or its derivatives into commercial
-software products, using it in the development of services offered for a fee, or deploying it within
-internal tools or software in a for-profit organization where it adds business value.
+### 2. License Grant
 
-Non-Commercial Perpetual Use Grant: after the Change Date, you may continue to use and distribute that
-version of the Licensed Work under the terms of this License for as long as your use remains
-Non-Commercial, notwithstanding its conversion to the Change License.
+**Permitted Use Grant.** Compliance with all terms of this license is an express condition of the rights granted under this license. Subject to that condition and the commercial-license requirements of this license, Licensor grants Licensee a worldwide, nonexclusive, nontransferable, royalty-free license to use, reproduce, modify, publicly display, publicly perform, and distribute the Software solely for Permitted Use.
 
-**Change Date:** The fourth anniversary of the first publicly available distribution of a specific
-version of SimpleBLE under this License.
+**Contractors.** Licensee may engage a contractor to perform a Permitted Use solely on Licensee’s behalf. As part of that Permitted Use, the contractor may deliver the resulting work, including a completed prototype, directly to Licensee without triggering a commercial-license requirement. Being paid to carry out Licensee’s Permitted Use does not, by itself, require the contractor to obtain a separate commercial license. Licensee is responsible for the contractor’s compliance with this license. The contractor’s permissions under this paragraph apply only while performing Licensee’s Permitted Use and do not permit reuse for other clients or projects.
 
-**Change License:** GNU General Public License version 3.0 (GPL-3.0)
+**Downstream Users and Public Hosting.** Each recipient who lawfully receives a copy of the Software under this license automatically receives a direct license under these terms from Licensor for the Software, and from each author of any distributed Modification for that Modification. If Licensee shares a project built with the Software and another party adopts or uses it, that party is responsible for its own compliance with this license and for obtaining any required commercial license from Licensor. A public code host or package repository is permitted to copy, mirror, publicly display, and distribute the Software solely to make copies available for download under this license or a commercial license from Licensor, without a commercial license for the host.
 
-For information about alternative licensing arrangements for the Licensed Work, please
-[email us](mailto:contact@simpleble.org) or [leave us a message on our website](https://www.simpleble.org/contact?utm_source=github&utm_medium=referral&utm_campaign=simpleble_license).
+### 3. Commercial License Requirement
 
-## Notice
+**Uses Outside Permitted Use.** Any use of the Software outside Permitted Use requires a commercial license from Licensor before that use begins, including internal or operational use where no copy leaves an Organization. An Organization’s status as a nonprofit, educational institution, or government body does not exempt uses outside Permitted Use.
 
-The Business Source License (this document, or the "License") is not an Open Source license. However,
-the Licensed Work will eventually be made available under an Open Source License, as stated in this
-License.
+**Excluded Commercial and Operational Uses.** Except for the voluntary tips, donations, or sponsorships, standard tuition-funded courses, and public or noncommercial research grants expressly permitted in the definitions of Permitted Use, Permitted Use does not cover selling, offering for compensation, commercially monetizing, or supporting a paid or ad-supported product, service, or commercial training offering. It does not cover developing a product or service other than internal prototyping solely for Evaluation, corporate or commercial research and development outside Evaluation, employee job training for an Organization, or delivering a product, operational tool, customer deliverable, or exclusive or confidential results to a customer or sponsor. It does not cover production deployment, ongoing organizational or institutional operations, institutional IT, internal pilots, or relying on the Software on a workbench, in a test fixture, or in continuous integration for testing or validating other software or hardware, for quality assurance, or for ongoing engineering operations.
 
-License text copyright © 2017 MariaDB Corporation Ab, All Rights Reserved. "Business Source License"
-is a trademark of MariaDB Corporation Ab.
+**Transition and Separate Terms.** If a project under Permitted Use later moves outside Permitted Use, the commercial-license requirement starts when its use changes and does not apply retroactively to prior compliant Permitted Use. Commercial terms, including any free commercial tiers or project-specific licensing models, are offered separately by Licensor.
 
--------------------------------------------------------------------------------
+### 4. Conditions on Use, Modification, and Distribution
 
-## Terms
+**Notices.** In all uses and Modifications, Licensee must not remove or obscure licensing notices, and upon Distribution must include this license, preserve all copyright, attribution, and licensing notices, and clearly identify any Modifications made by Licensee. For binary or firmware Distribution, Licensee may provide this information in accompanying documentation, a notice file, or an about or legal screen.
 
-The Licensor hereby grants you the right to copy, modify, create derivative works, redistribute, and
-make non-production use of the Licensed Work. The Licensor may make an Additional Use Grant, above,
-permitting limited production use.
+**Licensing Controls.** In all uses and Modifications, Licensee may not remove, disable, or circumvent any license key or technical licensing control included in the Software. The right to modify the Software does not permit altering or bypassing such controls.
 
-Effective on the Change Date, or the fourth anniversary of the first publicly available distribution
-of a specific version of the Licensed Work under this License, whichever comes first, the Licensor
-hereby grants you rights under the terms of the Change License, and the rights granted in the
-paragraph above terminate.
+**Modifications and Separate Software.** Licensee keeps ownership of Licensee’s Modifications. Upon Distribution of a Modification under this license, Licensee grants each direct and downstream recipient the permissions in this license for that Modification. Licensee may keep private Modifications private, and may choose any license for separate software that is not a Modification.
 
-If your use of the Licensed Work does not comply with the requirements currently in effect as
-described in this License, you must purchase a commercial license from the Licensor, its affiliated
-entities, or authorized resellers, or you must refrain from using the Licensed Work.
+### 5. Patents and Trademarks
 
-All copies of the original and modified Licensed Work, and derivative works of the Licensed Work, are
-subject to this License. This License applies separately for each version of the Licensed Work and
-the Change Date may vary for each version of the Licensed Work released by Licensor.
+**Patents.** For Permitted Use, Licensor grants Licensee a worldwide, nonexclusive, nontransferable, royalty-free license under any patent claims Licensor owns or can license without paying royalties or other fees to an unaffiliated third party that are necessarily infringed by making, having made, using, importing, or distributing the Software as provided by Licensor, excluding claims infringed solely because of Modifications or combinations with other software. Each author of a Modification distributed under this license grants the same patent license for patent claims necessarily infringed by that Modification alone or in combination with the Software as modified by that author. Licensor’s patent license terminates immediately for all versions of the Software if Licensee initiates a patent infringement claim, including a counterclaim or cross-claim, alleging that the Software as provided by Licensor infringes a patent, and a Modification author’s patent license terminates immediately if Licensee initiates such a claim alleging that the author’s Modification infringes a patent.
 
-You must conspicuously display this License on each original or modified copy of the Licensed Work.
-If you receive the Licensed Work in original or modified form from a third party, the terms and
-conditions set forth in this License apply to your use of that work.
+**Trademarks.** This license grants no rights to any trademark, trade name, service mark, or logo of Licensor or the Project, except as needed to preserve required notices and truthfully describe the origin of the Software. Forks and Modifications must not use the Project’s name or marks in a way that suggests official endorsement or causes confusion with the official release.
 
-Any use of the Licensed Work in violation of this License will automatically terminate your rights
-under this License for the current and all other versions of the Licensed Work.
+### 6. Term and Termination
 
-This License does not grant you any right in any trademark or logo of Licensor or its affiliates
-(provided that you may use a trademark or logo of Licensor as expressly required by this License).
+**Term and Reservation of Rights.** Licensee’s permissions under this license continue for each version of the Software Licensee receives for as long as Licensee complies with its terms. Licensor may offer future versions on different terms. All rights not expressly granted are reserved.
 
-TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSED WORK IS PROVIDED ON AN "AS IS" BASIS. LICENSOR
-HEREBY DISCLAIMS ALL WARRANTIES AND CONDITIONS, EXPRESS OR IMPLIED, INCLUDING (WITHOUT LIMITATION)
-WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND TITLE.
+**Termination.** If Licensee violates this license, Licensee’s permissions terminate automatically for all versions of the Software. Termination of Licensee’s permissions does not affect recipients who already lawfully received the Software from Licensee and remain in compliance.
 
-MariaDB hereby grants you permission to use this License's text to license your works, and to refer
-to it using the trademark "Business Source License", as long as you comply with the Covenants of
-Licensor below.
+**Reinstatement.** If Licensee’s only violations are unintentional failures to comply with notice, Modification-identification, or trademark requirements under this license, and Licensee promptly corrects them after learning of them, Licensee’s permissions are automatically reinstated and compliant recipients who received copies offered under this license before correction receive a direct license under these terms. For any other violation, including any use outside Permitted Use or removing, disabling, or circumventing any license key or technical licensing control, permissions under this license do not automatically reinstate; Licensee must stop the violation and obtain written reinstatement from Licensor to resume permissions under this license, or obtain a commercial license from Licensor covering its use.
 
-## Covenants of Licensor
+**Survival.** All definitions, Modification ownership, licensing-control restrictions, trademark restrictions, termination and reinstatement rules, warranty disclaimers, limitations of liability, and general terms survive termination, and each rights holder retains its rights and remedies for prior violations after termination or reinstatement.
 
-In consideration of the right to use this License's text and the "Business Source License" name and
-trademark, Licensor covenants to MariaDB, and to all other recipients of the licensed work to be
-provided by Licensor:
+### 7. Disclaimer of Warranty and Limitation of Liability
 
-1. To specify as the Change License the GPL Version 2.0 or any later version, or a license that is
-   compatible with GPL Version 2.0 or a later version, where "compatible" means that software provided
-   under the Change License can be included in a program with software provided under GPL Version 2.0
-   or a later version. Licensor may specify additional Change Licenses without limitation.
+**Disclaimer of Warranty.** TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, LICENSOR AND ANY AUTHOR OF A MODIFICATION OR OTHER CONTRIBUTOR PROVIDE THE SOFTWARE “AS IS” AND “WITH ALL FAULTS,” WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING WITHOUT LIMITATION ANY WARRANTIES OR CONDITIONS OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, OR NON-INFRINGEMENT. LICENSEE ASSUMES ALL RESPONSIBILITY FOR DETERMINING THE APPROPRIATENESS OF USING OR DISTRIBUTING THE SOFTWARE.
 
-2. To either: (a) specify an additional grant of rights to use that does not impose any additional
-   restriction on the right granted in this License, as the Additional Use Grant; or (b) insert the
-   text "None".
+**Limitation of Liability.** TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL LICENSOR OR ANY AUTHOR OF A MODIFICATION OR OTHER CONTRIBUTOR BE LIABLE TO LICENSEE OR ANY THIRD PARTY FOR ANY CLAIM OR DAMAGES OF ANY KIND, INCLUDING ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES, OR ANY LOSS OF DATA, PROFITS, GOODWILL, OR BUSINESS INTERRUPTION, ARISING OUT OF OR RELATED TO THIS LICENSE OR THE USE, INABILITY TO USE, OR DISTRIBUTION OF THE SOFTWARE, UNDER ANY LEGAL THEORY, WHETHER IN CONTRACT, TORT INCLUDING NEGLIGENCE, STRICT LIABILITY, OR OTHERWISE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
 
-3. To specify a Change Date.
+**Scope, Representations, and Severability.** The warranty disclaimers and limitations of liability in this license apply to Licensor and each author of a Modification or other contributor unless a separate written agreement signed by that party expressly provides otherwise. Each party remains responsible to the applicable rights holder for its own unauthorized use or distribution of the Software, and nothing in these disclaimers or limitations reduces that liability. Licensee may not offer any warranty or representation on behalf of Licensor. If any part of this license cannot be enforced in full under applicable law, it applies to the maximum extent permitted by that law, and the remaining terms stay in effect.
 
-4. Not to modify this License in any other way.
+---
 
--------------------------------------------------------------------------------
+### Use of This Template
 
-Licensing FAQ and a plain-language summary: https://docs.simpleble.org/licensing
+This license template is Copyright 2026 The California Open Source Company LLC. Canonical version: https://manylicenses.org/ncsl-1.0/
+
+Any person or entity may copy, distribute, and use this text verbatim for software it has authority to license by completing the Project, Copyright, Licensor, and Contact fields above. Modified versions are permitted on the condition that they remove the “Noncommercial Source License” name and “NCSL” identifier and use a distinct name. The adopting licensor makes the grants and holds all rights and obligations in its own name.

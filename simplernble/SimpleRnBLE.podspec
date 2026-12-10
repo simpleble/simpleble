@@ -11,7 +11,7 @@ Pod::Spec.new do |s|
   s.version      = package["version"]
   s.summary      = package["description"]
   s.homepage     = package["homepage"]
-  s.license      = package["license"]
+  s.license      = { :type => "NCSL-1.0", :file => "LICENSE.md" }
   s.authors      = "The California Open Source Company"
   s.platforms    = { :ios => "15.8" }
   s.source       = { :git => "https://github.com/simpleble/simpleble.git", :tag => "v#{s.version}" }

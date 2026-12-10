@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "simpleaible"
-version = "1.4.1-dev"
-description = "An MCP server, HTTP API, and agent skills that let AI agents use Bluetooth Low Energy devices through SimpleBLE. Free for non-commercial use; commercial use requires a license."
+version = "1.5.0-dev"
+description = "An MCP server, HTTP API, and agent skills that let AI agents use Bluetooth Low Energy devices through SimpleBLE. Free for noncommercial use and evaluation under NCSL-1.0; commercial use requires a license."
 readme = "README.md"
-license = "BUSL-1.1"
+license = "LicenseRef-NCSL-1.0"
 requires-python = ">=3.10"
 authors = [{ name = "Kevin Dewald", email = "kevin@simpleble.org" }]
 urls = { Homepage = "https://github.com/simpleble/simpleble" }

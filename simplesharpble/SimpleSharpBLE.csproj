@@ -14,11 +14,11 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../VERSION').Trim())</Version>
     <_NativeLibraryMajorVersion>$([System.Text.RegularExpressions.Regex]::Match('$(Version)', '^[0-9]+').Value)</_NativeLibraryMajorVersion>
-    <Description>Cross-platform Bluetooth Low Energy (BLE, Bluetooth LE) library for .NET. Scan, connect, read, write and subscribe as a GATT client (central), or host a GATT server and advertise as a peripheral, on Windows, macOS, Linux, Android, iOS and Mac Catalyst. One API over WinRT, CoreBluetooth, BlueZ and Android; native libraries bundled; NativeAOT compatible; works with .NET MAUI. Free for non-commercial and non-production use under BUSL-1.1; commercial production use requires a license.</Description>
+    <Description>Cross-platform Bluetooth Low Energy (BLE, Bluetooth LE) library for .NET. Scan, connect, read, write and subscribe as a GATT client (central), or host a GATT server and advertise as a peripheral, on Windows, macOS, Linux, Android, iOS and Mac Catalyst. One API over WinRT, CoreBluetooth, BlueZ and Android; native libraries bundled; NativeAOT compatible; works with .NET MAUI. Free for noncommercial use and evaluation under NCSL-1.0; commercial and operational use requires a license.</Description>
     <IsPackable>true</IsPackable>
     <PackageId Condition="'$(PackageId)' == ''">SimpleSharpBLE</PackageId>
     <Authors>The California Open Source Company</Authors>
-    <!-- nuget.org rejects BUSL-1.1 as a license expression, so the license ships as a file. -->
+    <!-- nuget.org rejects non-OSI SPDX expressions such as NCSL-1.0, so the license ships as a file. -->
     <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>

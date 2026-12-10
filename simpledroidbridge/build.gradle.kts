@@ -52,7 +52,7 @@ mavenPublishing {
 
         licenses {
             license {
-                name.set("Business Source License 1.1")
+                name.set("Noncommercial Source License 1.0 (NCSL-1.0)")
                 url.set("https://github.com/simpleble/simpleble/blob/main/LICENSE.md")
                 distribution.set("repo")
             }

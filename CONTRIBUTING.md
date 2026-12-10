@@ -6,10 +6,10 @@ This document outlines the process for contributing to the project and provides 
 
 Before we can accept your contribution, you must sign our Contributor License Agreement (CLA). This agreement ensures that the project has the necessary rights to use and distribute your contributions.
 
-- If you are contributing as an individual, please sign the Individual CLA.
-- If you are contributing on behalf of your employer, please have your employer sign the Corporate CLA.
+- If you are contributing as an individual, sign on behalf of yourself.
+- If you are contributing on behalf of your employer, sign on behalf of your employer.
 
-<!-- You can find the appropriate CLA forms on our website or by contacting our legal team at [email@email.com](mailto:email@email.com). -->
+You can review and sign the CLA through [CLA Assistant](https://cla-assistant.io/simpleble/simpleble); the CLA bot will also prompt you automatically when you open a pull request.
 
 **Please note:** We cannot accept any contributions without a signed CLA.
 

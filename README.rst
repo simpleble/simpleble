@@ -59,14 +59,9 @@ Documentation and Support
 License
 -------
 
-SimpleBLE is available under the Business Source License 1.1 (BUSL-1.1). It is free to use for non-commercial purposes
-and requires a commercial license for commercial use. Each version converts to the GNU General Public License version 3
-four years after its initial release. Qualifying non-commercial users may instead continue using and distributing that
-version under the original BUSL-1.1 terms through the Non-Commercial Perpetual Use Grant in ``LICENSE.md``.
-
-Free commercial licenses are available for qualifying small projects and early-stage companies, and commercial licenses
-carry no royalties or revenue sharing. See |website-url|_ for pricing and commercial terms, or |leavemessage|_ to
-discuss your use case.
+SimpleBLE is licensed under the `Noncommercial Source License 1.0 (NCSL-1.0)`_. It is free for personal and community
+projects, education, open research, and evaluation; commercial or operational use requires a commercial license. See
+`pricing`_ or the `licensing page`_ for details.
 
 ----
 
@@ -82,8 +77,8 @@ discuss your use case.
    :alt: Latest release
    :target: https://github.com/simpleble/simpleble/releases/latest
 
-.. |License| image:: https://img.shields.io/badge/license-BUSL--1.1-blue
-   :alt: BUSL 1.1 license
+.. |License| image:: https://img.shields.io/badge/license-NCSL--1.0-blue
+   :alt: NCSL 1.0 license
    :target: https://github.com/simpleble/simpleble/blob/main/LICENSE.md
 
 .. Links
@@ -91,17 +86,15 @@ discuss your use case.
 .. |email| replace:: email us
 .. _email: mailto:contact@simpleble.org
 
-.. |leavemessage| replace:: leave us a message
-.. _leavemessage: https://www.simpleble.org/contact?utm_source=github&utm_medium=referral&utm_campaign=simpleble_readme&utm_content=license
-
 .. |website| replace:: our website
 .. _website: https://simpleble.org?utm_source=github&utm_medium=referral&utm_campaign=simpleble_readme&utm_content=support
 
-.. |website-url| replace:: www.simpleble.org
-.. _website-url: https://simpleble.org?utm_source=github&utm_medium=referral&utm_campaign=simpleble_readme&utm_content=license
-
 .. |caos| replace:: **The California Open Source Company**
 .. _caos: https://californiaopensource.com?utm_source=github&utm_medium=referral&utm_campaign=simpleble_readme&utm_content=footer
+
+.. _Noncommercial Source License 1.0 (NCSL-1.0): https://github.com/simpleble/simpleble/blob/main/LICENSE.md
+.. _pricing: https://www.simpleble.org/pricing?utm_source=github&utm_medium=referral&utm_campaign=simpleble_readme&utm_content=license
+.. _licensing page: https://docs.simpleble.org/licensing?utm_source=github&utm_medium=referral&utm_campaign=simpleble_readme&utm_content=license
 
 .. _Announcements: https://simpleble.org/blog/news?utm_source=github&utm_medium=referral&utm_campaign=simpleble_readme&utm_content=support
 .. _Documentation: https://docs.simpleble.org/?utm_source=github&utm_medium=referral&utm_campaign=simpleble_readme&utm_content=get_started

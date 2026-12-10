@@ -6,7 +6,7 @@ includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
 Name: SimpleDBus
 Description: "A simple C++ wrapper around DBus."
 Version: @simpledbus_VERSION@
-License: BUSL-1.1
+License: LicenseRef-NCSL-1.0
 Requires: dbus-1
 Libs: -L${libdir} -lsimpledbus @CMAKE_THREAD_LIBS_INIT@
 Cflags: -I${includedir} -I${includedir}/simpledbus
