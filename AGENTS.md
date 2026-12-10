@@ -5,7 +5,7 @@ architecture rewrite unless the failure has been reproduced and localized.
 
 ## Design context
 
-Maintainer notes are available in `../design-docs/` beside this checkout.
+Maintainer code invariants are available in `../docs/internal/invariants/` beside this checkout (paths mirror this repository's source tree; see `../docs/internal/README.md`).
 
 The notes record context and constraints; the code, tests, and git history remain
 the source of truth. If the folder is unavailable, avoid broad lifetime changes
@@ -13,9 +13,10 @@ and ask the maintainer when the intended behavior cannot be established locally.
 
 ## Releases
 
-The release checklist (`content/docs/extras.mdx`) and each binding's
-development, packaging, and publishing guides (`contributing/`) live in the
-sibling `../docs/` repository (`simpleble/docs`). `CHANGELOG.md` in this
+The release checklist (`internal/runbooks/release-checklist.md`), binding audit
+checklist (`internal/runbooks/binding-audit-checklist.md`), and each binding's
+development, packaging, and publishing handbooks (`internal/bindings/`) live in
+the sibling `../docs/` repository (`simpleble/docs`). `CHANGELOG.md` in this
 repository is the single source of truth; pushing changes to `main`
 automatically syncs it to `simpleble/docs` via
 `.github/workflows/sync_changelog.yml` (or run `npm run changelog:sync` in
