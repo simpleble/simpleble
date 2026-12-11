@@ -560,7 +560,8 @@ jobs:
 
   publish-simplejavable:
     needs: [publish-release]
-    if: github.ref == 'refs/heads/main' || github.event_name == 'release'
+    # NOTE: Only releases publish, as -dev builds on every push use up the Maven Central monthly release limit.
+    if: github.event_name == 'release'
     runs-on: ubuntu-22.04
     steps:
 
@@ -611,7 +612,8 @@ jobs:
 
   publish-simpledroidble:
     needs: [publish-release]
-    if: github.ref == 'refs/heads/main' || github.event_name == 'release'
+    # NOTE: Only releases publish, as -dev builds on every push use up the Maven Central monthly release limit.
+    if: github.event_name == 'release'
     runs-on: ubuntu-22.04
     steps:
 
