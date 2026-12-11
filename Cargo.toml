@@ -2,7 +2,7 @@
 edition = "2021"
 
 name = "simplersble"
-version = "1.5.1-dev"
+version = "1.5.1"
 rust-version = "1.82"
 license-file = "LICENSE.md"
 description = "Rust bindings for the cross-platform SimpleBLE Bluetooth Low Energy library, for Windows, macOS, and Linux. Free for noncommercial use and evaluation under NCSL-1.0; commercial use requires a license."

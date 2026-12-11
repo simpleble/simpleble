@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "simpleaible"
-version = "1.5.1-dev"
+version = "1.5.1"
 description = "An MCP server, HTTP API, and agent skills that let AI agents use Bluetooth Low Energy devices through SimpleBLE. Free for noncommercial use and evaluation under NCSL-1.0; commercial use requires a license."
 readme = "README.md"
 license = "LicenseRef-NCSL-1.0"
