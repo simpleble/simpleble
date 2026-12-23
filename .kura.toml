@@ -1,0 +1,7 @@
+version = 1
+
+[[sync]]
+dir = ".dev"
+space = "simpleble-dev"
+url = "https://kura.caos"
+prefix = "/"

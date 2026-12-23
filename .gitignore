@@ -32,3 +32,6 @@ node_modules/
 
 # SimpleDelphiBLE
 /simpledelphible/units
+
+# managed by kura
+.dev/

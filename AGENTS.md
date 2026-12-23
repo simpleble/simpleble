@@ -35,3 +35,18 @@ SimpleDBus and SimpleBluez tests require D-Bus and are primarily exercised on
 Linux. On macOS, run the checks that are available, keep Linux-only assumptions
 explicit, and do not claim hardware reconnect behavior was verified without a
 reproduction.
+
+## Engineering backlog (`simpleble-dev`)
+
+Live engineering bugs, chores, deferred 2.0 fixes, and feature proposals are
+tracked in [Fuda](https://fuda.caos) (`space: simpleble-dev`, mounted locally
+at `.dev/` via `.kura.toml`, git-ignored). Run `fuda docs` and
+`fuda schema tasks` for exact fields and `_template.md` structure.
+
+- **Views:** `fuda view tasks needs-me` (hardware tests / decisions waiting on
+  Kevin), `fuda view tasks for-agents` (ready for agent execution),
+  `fuda view tasks active`, `fuda view tasks due`, and `fuda view tasks board`.
+- **Delete when done or dropped:** Do not keep completed or rejected items in
+  `.dev/` — remove them with `fuda rm tasks/<slug>.md` once shipped, and keep
+  lasting design invariants in `../docs/internal/invariants/` or git.
+- **Keep clean:** Run `fuda check` after edits.
