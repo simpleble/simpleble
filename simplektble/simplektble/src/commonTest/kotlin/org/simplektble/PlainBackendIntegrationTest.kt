@@ -14,6 +14,7 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onEach
@@ -295,6 +296,109 @@ class PlainBackendIntegrationTest {
             assertTrue(!peer.isConnected)
             assertTrue(!local.isStarted)
         } finally {
+            local.stop()
+        }
+    }
+
+    @Test
+    fun indicateOnSubscribedRunsBeforeHandshakeWrite() = runBlocking {
+        withEchoPeripheral { peer, service, writeChar, _, indicateChar ->
+            val response = withTimeout(3_000) {
+                peer.indicate(service, indicateChar, onSubscribed = {
+                    peer.writeRequest(service, writeChar, byteArrayOf(0x01, 0x02))
+                }).first()
+            }
+            assertContentEquals(byteArrayOf(0x01, 0x02), response)
+        }
+    }
+
+    @Test
+    fun notifyOnSubscribedSignalsExternalWaiter() = runBlocking {
+        withEchoPeripheral { peer, service, writeChar, notifyChar, _ ->
+            val subscribed = CompletableDeferred<Unit>()
+            val received = CompletableDeferred<ByteArray>()
+            val collector = launch {
+                peer.notify(service, notifyChar, onSubscribed = {
+                    subscribed.complete(Unit)
+                }).collect { data ->
+                    received.complete(data)
+                }
+            }
+            withTimeout(3_000) { subscribed.await() }
+            peer.writeRequest(service, writeChar, byteArrayOf(0x03, 0x04))
+            assertContentEquals(byteArrayOf(0x03, 0x04), withTimeout(3_000) { received.await() })
+            collector.cancelAndJoin()
+        }
+    }
+
+    @Test
+    fun onSubscribedIsSkippedWhenSubscriptionFails() = runBlocking {
+        withEchoPeripheral { peer, service, _, notifyChar, _ ->
+            var called = false
+            val unsupported = assertFailsWith<SimpleKtBleException> {
+                peer.indicate(service, notifyChar, onSubscribed = { called = true }).first()
+            }
+            assertEquals(ErrorCode.OPERATION_NOT_SUPPORTED, unsupported.code)
+            assertFalse(called)
+        }
+    }
+
+    @Test
+    fun exceptionInOnSubscribedStillUnsubscribes() = runBlocking {
+        withEchoPeripheral { peer, service, writeChar, notifyChar, _ ->
+            val failure = assertFailsWith<IllegalStateException> {
+                peer.notify(service, notifyChar, onSubscribed = {
+                    throw IllegalStateException("handshake failed")
+                }).collect {}
+            }
+            assertEquals("handshake failed", failure.message)
+
+            val afterError = withTimeout(3_000) {
+                peer.notify(service, notifyChar, onSubscribed = {
+                    peer.writeRequest(service, writeChar, byteArrayOf(0x05, 0x06))
+                }).first()
+            }
+            assertContentEquals(byteArrayOf(0x05, 0x06), afterError)
+        }
+    }
+
+    private suspend fun withEchoPeripheral(
+        block: suspend (
+            peer: Peripheral,
+            service: BluetoothUUID,
+            writeChar: BluetoothUUID,
+            notifyChar: BluetoothUUID,
+            indicateChar: BluetoothUUID
+        ) -> Unit
+    ) = coroutineScope {
+        val activeAdapter = Adapter.getAdapters().single()
+        adapter = activeAdapter
+        val local = activeAdapter.createLocalPeripheral()
+        val serviceUuid = BluetoothUUID("0000fff0-0000-1000-8000-00805f9b34fb")
+        val writeUuid = BluetoothUUID("0000fff1-0000-1000-8000-00805f9b34fb")
+        val notifyUuid = BluetoothUUID("0000fff2-0000-1000-8000-00805f9b34fb")
+        val indicateUuid = BluetoothUUID("0000fff3-0000-1000-8000-00805f9b34fb")
+        val service = local.addService(serviceUuid)
+        val writeChar = service.addCharacteristic(writeUuid, CharacteristicCapability.WriteRequest)
+        val notifyChar = service.addCharacteristic(notifyUuid, CharacteristicCapability.Notify)
+        val indicateChar = service.addCharacteristic(indicateUuid, CharacteristicCapability.Indicate)
+        local.addAdvertisedService(serviceUuid)
+
+        val echoJob = launch(start = CoroutineStart.UNDISPATCHED) {
+            writeChar.onWrite.collect { request ->
+                notifyChar.setValue(request)
+                indicateChar.setValue(request)
+            }
+        }
+        try {
+            local.start()
+            activeAdapter.scanFor(250)
+            val peer = activeAdapter.scanGetResults().single { it.identifier == "Plain Adapter Peripheral" }
+            peripheral = peer
+            peer.connect()
+            block(peer, serviceUuid, writeUuid, notifyUuid, indicateUuid)
+        } finally {
+            echoJob.cancelAndJoin()
             local.stop()
         }
     }

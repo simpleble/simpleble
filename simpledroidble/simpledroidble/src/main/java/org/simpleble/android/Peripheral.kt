@@ -4,6 +4,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -111,54 +112,38 @@ class Peripheral internal constructor(
     fun notify(
         service: BluetoothUUID,
         characteristic: BluetoothUUID
-    ): Flow<ByteArray> = callbackFlow {
-        val dataCallback = object : DataCallback {
-            override fun onDataReceived(data: ByteArray) {
-                trySend(data)
-            }
-        }
+    ): Flow<ByteArray> = subscription(service, characteristic, indicate = false) {}
 
-        var subscribed = false
-        try {
-            withContext(NonCancellable + Dispatchers.IO) {
-                nativePeripheralNotify(adapterId, instanceId, service.toString(), characteristic.toString(), dataCallback)
-                subscribed = true
-            }
-            awaitClose {}
-        } finally {
-            if (subscribed) {
-                withContext(NonCancellable) {
-                    unsubscribe(service, characteristic)
-                }
-            }
-        }
-    }.buffer(Channel.UNLIMITED)
+    /**
+     * Subscribes to notifications on [characteristic] when collected and unsubscribes when collection ends.
+     *
+     * [onSubscribed] runs once the native subscription (including the CCCD write) has completed, before the flow
+     * waits for cancellation. It is not called if subscribing fails or if the collector is cancelled while
+     * subscribing. Any values received while [onSubscribed] runs are buffered and delivered to the collector.
+     */
+    fun notify(
+        service: BluetoothUUID,
+        characteristic: BluetoothUUID,
+        onSubscribed: suspend () -> Unit
+    ): Flow<ByteArray> = subscription(service, characteristic, indicate = false, onSubscribed = onSubscribed)
 
     fun indicate(
         service: BluetoothUUID,
         characteristic: BluetoothUUID
-    ): Flow<ByteArray> = callbackFlow {
-        val dataCallback = object : DataCallback {
-            override fun onDataReceived(data: ByteArray) {
-                trySend(data)
-            }
-        }
+    ): Flow<ByteArray> = subscription(service, characteristic, indicate = true) {}
 
-        var subscribed = false
-        try {
-            withContext(NonCancellable + Dispatchers.IO) {
-                nativePeripheralIndicate(adapterId, instanceId, service.toString(), characteristic.toString(), dataCallback)
-                subscribed = true
-            }
-            awaitClose {}
-        } finally {
-            if (subscribed) {
-                withContext(NonCancellable) {
-                    unsubscribe(service, characteristic)
-                }
-            }
-        }
-    }.buffer(Channel.UNLIMITED)
+    /**
+     * Subscribes to indications on [characteristic] when collected and unsubscribes when collection ends.
+     *
+     * [onSubscribed] runs once the native subscription (including the CCCD write) has completed, before the flow
+     * waits for cancellation. It is not called if subscribing fails or if the collector is cancelled while
+     * subscribing. Any values received while [onSubscribed] runs are buffered and delivered to the collector.
+     */
+    fun indicate(
+        service: BluetoothUUID,
+        characteristic: BluetoothUUID,
+        onSubscribed: suspend () -> Unit
+    ): Flow<ByteArray> = subscription(service, characteristic, indicate = true, onSubscribed = onSubscribed)
 
     suspend fun unsubscribe(service: BluetoothUUID, characteristic: BluetoothUUID) {
         withContext(Dispatchers.IO) {
@@ -207,6 +192,40 @@ class Peripheral internal constructor(
     val onConnectionActive: SharedFlow<Boolean> get() = _onConnectionActive
 
     /// ----------------------------------------------------------------------------
+
+    private fun subscription(
+        service: BluetoothUUID,
+        characteristic: BluetoothUUID,
+        indicate: Boolean,
+        onSubscribed: suspend () -> Unit
+    ): Flow<ByteArray> = callbackFlow {
+        val dataCallback = object : DataCallback {
+            override fun onDataReceived(data: ByteArray) {
+                trySend(data)
+            }
+        }
+
+        var subscribed = false
+        try {
+            withContext(NonCancellable + Dispatchers.IO) {
+                if (indicate) {
+                    nativePeripheralIndicate(adapterId, instanceId, service.toString(), characteristic.toString(), dataCallback)
+                } else {
+                    nativePeripheralNotify(adapterId, instanceId, service.toString(), characteristic.toString(), dataCallback)
+                }
+                subscribed = true
+            }
+            ensureActive()
+            onSubscribed()
+            awaitClose {}
+        } finally {
+            if (subscribed) {
+                withContext(NonCancellable) {
+                    unsubscribe(service, characteristic)
+                }
+            }
+        }
+    }.buffer(Channel.UNLIMITED)
 
     private external fun nativePeripheralRegister(adapterId: Long, instanceId: Long, callback: Callback)
 

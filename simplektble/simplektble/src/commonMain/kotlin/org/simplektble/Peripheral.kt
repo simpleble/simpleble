@@ -8,6 +8,7 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.SendChannel
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.buffer
@@ -149,75 +150,43 @@ public class Peripheral internal constructor(
     }
 
     public fun notify(service: BluetoothUUID, characteristic: BluetoothUUID): Flow<ByteArray> {
-        return subscription(service, characteristic, indicate = false)
+        return subscription(service, characteristic, indicate = false) {}
+    }
+
+    /**
+     * Subscribes to notifications on [characteristic] when collected and unsubscribes when collection ends.
+     *
+     * [onSubscribed] runs once the native subscription (including the CCCD write) has completed, before the flow
+     * waits for cancellation. It is not called if subscribing fails, or if the collector was cancelled or the
+     * subscription already ended while subscribing. Values received while [onSubscribed] runs are buffered and
+     * delivered to the collector.
+     */
+    public fun notify(
+        service: BluetoothUUID,
+        characteristic: BluetoothUUID,
+        onSubscribed: suspend () -> Unit
+    ): Flow<ByteArray> {
+        return subscription(service, characteristic, indicate = false, onSubscribed = onSubscribed)
     }
 
     public fun indicate(service: BluetoothUUID, characteristic: BluetoothUUID): Flow<ByteArray> {
-        return subscription(service, characteristic, indicate = true)
+        return subscription(service, characteristic, indicate = true) {}
     }
 
-    // Collecting subscribes, and the subscription ends when the collection ends, the peripheral disconnects, or
-    // unsubscribe() is called. Each characteristic has one subscription at a time, owned by the collector that made it.
-    private fun subscription(
+    /**
+     * Subscribes to indications on [characteristic] when collected and unsubscribes when collection ends.
+     *
+     * [onSubscribed] runs once the native subscription (including the CCCD write) has completed, before the flow
+     * waits for cancellation. It is not called if subscribing fails, or if the collector was cancelled or the
+     * subscription already ended while subscribing. Values received while [onSubscribed] runs are buffered and
+     * delivered to the collector.
+     */
+    public fun indicate(
         service: BluetoothUUID,
         characteristic: BluetoothUUID,
-        indicate: Boolean
-    ): Flow<ByteArray> = callbackFlow {
-        val key = service to characteristic
-        val dataCallback = object : DataCallback {
-            override fun onDataReceived(data: ByteArray) {
-                trySend(data)
-            }
-
-            // NOTE: Values and the disconnection arrive in order, so the flow delivers what came first, then ends.
-            override fun onEnded() {
-                release(key, channel)
-                close()
-            }
-        }
-
-        val claimed = synchronized(subscriptionsLock) { subscriptions.getOrPut(key) { channel } === channel }
-        if (!claimed) {
-            val kind = if (indicate) "An indication" else "A notification"
-            val message = "$kind collector is already active for characteristic $characteristic"
-            throw SimpleKtBleException(ErrorCode.OPERATION_FAILED, message)
-        }
-
-        try {
-            runToEnd {
-                if (indicate) {
-                    Native.peripheralIndicate(adapterId, instanceId, service.toString(), characteristic.toString(), dataCallback)
-                } else {
-                    Native.peripheralNotify(adapterId, instanceId, service.toString(), characteristic.toString(), dataCallback)
-                }
-            }
-        } catch (exception: Throwable) {
-            release(key, channel)
-            throw exception
-        }
-
-        try {
-            awaitClose {}
-        } finally {
-            // Only a collection that ended on its own still owns the subscription. After a disconnection or
-            // unsubscribe(), the next subscription may already be another collector's.
-            if (release(key, channel)) {
-                runToEnd {
-                    try {
-                        Native.peripheralUnsubscribe(adapterId, instanceId, service.toString(), characteristic.toString())
-                    } catch (exception: SimpleKtBleException) {
-                        if (isConnected) throw exception
-                    }
-                }
-            }
-        }
-    }.buffer(Channel.UNLIMITED)
-
-    /** Gives up ownership of a subscription, and returns whether [collector] still had it. */
-    private fun release(key: Pair<BluetoothUUID, BluetoothUUID>, collector: SendChannel<ByteArray>): Boolean {
-        return synchronized(subscriptionsLock) {
-            (subscriptions[key] === collector).also { owned -> if (owned) subscriptions.remove(key) }
-        }
+        onSubscribed: suspend () -> Unit
+    ): Flow<ByteArray> {
+        return subscription(service, characteristic, indicate = true, onSubscribed = onSubscribed)
     }
 
     /**
@@ -317,4 +286,74 @@ public class Peripheral internal constructor(
     public val onDisconnected: SharedFlow<Unit> get() = _onDisconnected
 
     public val onConnectionActive: SharedFlow<Boolean> get() = _onConnectionActive
+
+    // Collecting subscribes, and the subscription ends when the collection ends, the peripheral disconnects, or
+    // unsubscribe() is called. Each characteristic has one subscription at a time, owned by the collector that made it.
+    private fun subscription(
+        service: BluetoothUUID,
+        characteristic: BluetoothUUID,
+        indicate: Boolean,
+        onSubscribed: suspend () -> Unit
+    ): Flow<ByteArray> = callbackFlow {
+        val key = service to characteristic
+        val dataCallback = object : DataCallback {
+            override fun onDataReceived(data: ByteArray) {
+                trySend(data)
+            }
+
+            // NOTE: Values and the disconnection arrive in order, so the flow delivers what came first, then ends.
+            override fun onEnded() {
+                release(key, channel)
+                close()
+            }
+        }
+
+        val claimed = synchronized(subscriptionsLock) { subscriptions.getOrPut(key) { channel } === channel }
+        if (!claimed) {
+            val kind = if (indicate) "An indication" else "A notification"
+            val message = "$kind collector is already active for characteristic $characteristic"
+            throw SimpleKtBleException(ErrorCode.OPERATION_FAILED, message)
+        }
+
+        try {
+            runToEnd {
+                if (indicate) {
+                    Native.peripheralIndicate(adapterId, instanceId, service.toString(), characteristic.toString(), dataCallback)
+                } else {
+                    Native.peripheralNotify(adapterId, instanceId, service.toString(), characteristic.toString(), dataCallback)
+                }
+            }
+        } catch (exception: Throwable) {
+            release(key, channel)
+            throw exception
+        }
+
+        try {
+            ensureActive()
+            // Skip onSubscribed if a disconnection or unsubscribe() already ended this subscription during setup.
+            if (synchronized(subscriptionsLock) { subscriptions[key] === channel }) {
+                onSubscribed()
+            }
+            awaitClose {}
+        } finally {
+            // Only a collection that ended on its own still owns the subscription. After a disconnection or
+            // unsubscribe(), the next subscription may already be another collector's.
+            if (release(key, channel)) {
+                runToEnd {
+                    try {
+                        Native.peripheralUnsubscribe(adapterId, instanceId, service.toString(), characteristic.toString())
+                    } catch (exception: SimpleKtBleException) {
+                        if (isConnected) throw exception
+                    }
+                }
+            }
+        }
+    }.buffer(Channel.UNLIMITED)
+
+    /** Gives up ownership of a subscription, and returns whether [collector] still had it. */
+    private fun release(key: Pair<BluetoothUUID, BluetoothUUID>, collector: SendChannel<ByteArray>): Boolean {
+        return synchronized(subscriptionsLock) {
+            (subscriptions[key] === collector).also { owned -> if (owned) subscriptions.remove(key) }
+        }
+    }
 }

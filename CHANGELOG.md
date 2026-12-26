@@ -12,7 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 **Added**
 
--
+- (SimpleDroidBLE) Added `onSubscribed` overloads to `notify()` and `indicate()`.
+- (SimpleKtBLE) Added `onSubscribed` overloads to `notify()` and `indicate()`.
 
 **Changed**
 
