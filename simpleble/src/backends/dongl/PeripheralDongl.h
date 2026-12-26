@@ -18,6 +18,7 @@
 #include <memory>
 #include <mutex>
 #include <optional>
+#include <set>
 
 #include "AdvertisingData.h"
 #include "protocol/d2h.pb.h"
@@ -152,6 +153,7 @@ class PeripheralDongl : public PeripheralBase {
         int16_t tx_power = std::numeric_limits<int16_t>::min();
         std::map<uint16_t, ByteArray> manufacturer_data;
         std::map<BluetoothUUID, ByteArray> service_data;
+        std::set<BluetoothUUID> service_uuids;
     };
     PacketFields _advertisement;
     PacketFields _scan_response;

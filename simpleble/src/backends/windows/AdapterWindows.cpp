@@ -387,10 +387,9 @@ void AdapterWindows::_on_scanner_received(
     }
 
     // Parse service uuids
-    const auto service_data = args.Advertisement().ServiceUuids();
-    for (const auto& service_guid : service_data) {
-        std::string service_uuid = guid_to_uuid(service_guid);
-        data.service_data.emplace(std::make_pair(service_uuid, ByteArray()));
+    const auto service_uuids = args.Advertisement().ServiceUuids();
+    for (const auto& service_guid : service_uuids) {
+        data.service_uuids.insert(guid_to_uuid(service_guid));
     }
 
     this->_scan_received_callback(data);

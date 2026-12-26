@@ -21,7 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 **Fixed**
 
--
+- (SimpleBLE) Fixed scan response service data shadowed by advertised service UUIDs on Windows and Dongl.
 
 **Removed**
 

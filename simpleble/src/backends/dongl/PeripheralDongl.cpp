@@ -255,9 +255,16 @@ SharedPtrVector<ServiceBase> PeripheralDongl::available_services() {
 
 SharedPtrVector<ServiceBase> PeripheralDongl::advertised_services() {
     std::lock_guard<std::mutex> lock(_advertising_mutex);
-    // The advertisement wins over the scan response, as insert() keeps existing keys.
+    // Service data from either packet beats a bare service UUID, while the advertisement wins
+    // when both carry service data for the same UUID.
     auto service_data = _advertisement.service_data;
     service_data.insert(_scan_response.service_data.begin(), _scan_response.service_data.end());
+    for (const auto& service_uuid : _advertisement.service_uuids) {
+        service_data.emplace(service_uuid, ByteArray());
+    }
+    for (const auto& service_uuid : _scan_response.service_uuids) {
+        service_data.emplace(service_uuid, ByteArray());
+    }
 
     SharedPtrVector<ServiceBase> service_list;
     for (auto& [service_uuid, data] : service_data) {
@@ -446,6 +453,7 @@ void PeripheralDongl::update_advertising_data(Dongl::advertising_data_t advertis
     packet.tx_power = advertising_data.tx_power;
     packet.manufacturer_data = std::move(advertising_data.manufacturer_data);
     packet.service_data = std::move(advertising_data.service_data);
+    packet.service_uuids = std::move(advertising_data.service_uuids);
 }
 
 void PeripheralDongl::_resolve_missing_uuids() {

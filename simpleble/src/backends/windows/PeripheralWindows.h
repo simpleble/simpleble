@@ -17,6 +17,7 @@
 #include <atomic>
 #include <map>
 #include <memory>
+#include <set>
 
 using namespace winrt::Windows::Devices::Bluetooth;
 using namespace winrt::Windows::Devices::Bluetooth::GenericAttributeProfile;
@@ -124,6 +125,7 @@ class PeripheralWindows : public PeripheralBase {
         int16_t tx_power = INT16_MIN;
         std::map<uint16_t, SimpleBLE::ByteArray> manufacturer_data;
         std::map<BluetoothUUID, SimpleBLE::ByteArray> service_data;
+        std::set<BluetoothUUID> service_uuids;
     };
     std::mutex advertising_mutex_;
     PacketFields advertisement_;

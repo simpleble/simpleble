@@ -99,6 +99,7 @@ void PeripheralWindows::update_advertising_data(advertising_data_t advertising_d
     packet.tx_power = advertising_data.tx_power;
     packet.manufacturer_data = std::move(advertising_data.manufacturer_data);
     packet.service_data = std::move(advertising_data.service_data);
+    packet.service_uuids = std::move(advertising_data.service_uuids);
 }
 
 bool PeripheralWindows::is_disconnect_pending() const noexcept {
@@ -288,9 +289,16 @@ SharedPtrVector<ServiceBase> PeripheralWindows::available_services() {
 
 SharedPtrVector<ServiceBase> PeripheralWindows::advertised_services() {
     std::lock_guard<std::mutex> lock(advertising_mutex_);
-    // The advertisement wins over the scan response, as insert() keeps existing keys.
+    // Service data from either packet beats a bare service UUID, while the advertisement wins
+    // when both carry service data for the same UUID.
     auto service_data = advertisement_.service_data;
     service_data.insert(scan_response_.service_data.begin(), scan_response_.service_data.end());
+    for (const auto& service_uuid : advertisement_.service_uuids) {
+        service_data.emplace(service_uuid, ByteArray());
+    }
+    for (const auto& service_uuid : scan_response_.service_uuids) {
+        service_data.emplace(service_uuid, ByteArray());
+    }
 
     SharedPtrVector<ServiceBase> service_list;
     for (auto& [service_uuid, data] : service_data) {

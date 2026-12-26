@@ -3,6 +3,7 @@
 #include <simpleble/Types.h>
 #include <cstdint>
 #include <map>
+#include <set>
 #include <string>
 
 namespace SimpleBLE {
@@ -19,6 +20,7 @@ struct advertising_data_t {
 
     std::map<uint16_t, ByteArray> manufacturer_data;
     std::map<BluetoothUUID, ByteArray> service_data;
+    std::set<BluetoothUUID> service_uuids;
 };
 
 }  // namespace SimpleBLE
