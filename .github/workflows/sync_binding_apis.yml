@@ -1,0 +1,67 @@
+name: Sync Binding APIs to Docs
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - simplepyble/src/simplepyble/__init__.pyi
+      - simplepyble/src/simplepyble/aio.py
+      - simplejsble/lib/**
+      - simplesharpble/src/Public/**
+      - simplegoble/*.go
+      - simplegoble/internal/bindings/*.go
+  workflow_dispatch:
+
+concurrency:
+  group: sync-binding-apis-to-docs
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout simpleble
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            simplepyble/src/simplepyble
+            simplejsble/lib
+            simplesharpble/src/Public
+            simplegoble
+
+      - name: Checkout simpleble/docs
+        uses: actions/checkout@v4
+        with:
+          repository: simpleble/docs
+          ref: main
+          path: docs-repo
+          ssh-key: ${{ secrets.DOCS_DEPLOY_KEY }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Sync binding API references
+        run: node docs-repo/scripts/sync-binding-apis.mjs --source .
+
+      - name: Commit and push if changed
+        working-directory: docs-repo
+        run: |
+          if [[ -z "$(git status --porcelain -- 'content/docs/*/api.mdx')" ]]; then
+            echo "Binding API references are already in sync."
+            exit 0
+          fi
+
+          short_sha="${GITHUB_SHA::8}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- 'content/docs/*/api.mdx'
+          git commit -m "Sync binding APIs from simpleble/simpleble@${short_sha}"
+          git pull --rebase origin main
+          git push origin HEAD:refs/heads/main

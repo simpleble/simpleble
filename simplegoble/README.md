@@ -23,7 +23,7 @@ through one API, without cgo.
 
 ## Support and resources
 
-- **Documentation:** The [usage guide](https://docs.simpleble.org/simplegoble/usage?utm_source=github&utm_medium=referral&utm_campaign=simplegoble_readme&utm_content=support), [API reference](https://pkg.go.dev/github.com/simpleble/simplegoble), and [examples](https://github.com/simpleble/simpleble/tree/main/examples/simplegoble) cover every API.
+- **Documentation:** The [usage guide](https://docs.simpleble.org/simplegoble/usage?utm_source=github&utm_medium=referral&utm_campaign=simplegoble_readme&utm_content=support), [API reference](https://docs.simpleble.org/simplegoble/api?utm_source=github&utm_medium=referral&utm_campaign=simplegoble_readme&utm_content=support), and [examples](https://github.com/simpleble/simpleble/tree/main/examples/simplegoble) cover every API.
 - **Commercial support:** Visit [simpleble.org](https://simpleble.org/?utm_source=github&utm_medium=referral&utm_campaign=simplegoble_readme&utm_content=support) or [email us](mailto:contact@simpleble.org) about licensing and professional services.
 - **Community:** Ask questions and share projects in [GitHub Discussions](https://github.com/simpleble/simpleble/discussions).
 - **Dongl:** Prototype and ship with the [official SimpleBLE USB adapter](https://www.simpleble.org/dongl?utm_source=github&utm_medium=referral&utm_campaign=simplegoble_readme&utm_content=support).
