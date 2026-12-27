@@ -108,6 +108,37 @@ func TestPlainLocalManufacturerDataAndConnectability(t *testing.T) {
 	}
 }
 
+func TestPlainLocalAdvertisedServiceData(t *testing.T) {
+	const emptyService = "12345678-1234-5678-1234-56789abcdef2"
+	a, host, _, _ := plainHost(t)
+	payload := []byte{0, 0x7f, 0x80, 0xff}
+	if err := host.SetAdvertisedServiceData(hostService, []byte{1}); err != nil {
+		t.Fatal(err)
+	}
+	if err := host.SetAdvertisedServiceData(hostService, payload); err != nil {
+		t.Fatal(err)
+	}
+	if err := host.SetAdvertisedServiceData(emptyService, nil); err != nil {
+		t.Fatal(err)
+	}
+
+	p := findHost(t, a, host)
+	if err := host.SetAdvertisedServiceData(hostService, nil); !errors.Is(err, ble.OperationFailed) {
+		t.Fatalf("set service data while started = %v", err)
+	}
+	services, err := p.Services()
+	if err != nil {
+		t.Fatal(err)
+	}
+	data := make(map[string][]byte)
+	for _, service := range services {
+		data[service.UUID] = service.Data
+	}
+	if empty, ok := data[emptyService]; !ok || len(empty) != 0 || !bytes.Equal(data[hostService], payload) {
+		t.Fatalf("advertised service data = %v", data)
+	}
+}
+
 func TestPlainLocalConfigurationAndValueOwnership(t *testing.T) {
 	_, host, service, c := plainHost(t)
 	input := []byte{0, 0x7f, 0x80, 0xff}

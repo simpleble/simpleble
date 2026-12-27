@@ -145,6 +145,10 @@ class Holder {
             for (const auto& item : value) {
                 h.array_append(Holder::create(item));
             }
+            // Empty byte arrays in variants have no elements from which to infer "ay".
+            if constexpr (std::is_same_v<typename U::value_type, uint8_t>) {
+                if (h.holder_array.empty()) h.signature_override("ay");
+            }
         } else if constexpr (detail::is_map_v<U>) {
             h._type = DICT;
             for (const auto& [key, val] : value) {

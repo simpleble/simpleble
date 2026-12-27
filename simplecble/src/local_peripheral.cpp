@@ -4,6 +4,8 @@
 #include <simpleble/Exceptions.h>
 #include <simpleble/local/Peripheral.h>
 
+#include <cctype>
+
 #include "list_handle.hpp"
 
 using SimpleBLE::Error;
@@ -74,6 +76,49 @@ void simpleble_local_peripheral_set_advertised_manufacturer_data(simpleble_local
     try {
         peripheral->set_advertised_manufacturer_data(
             company_id,
+            data_length == 0 ? SimpleBLE::ByteArray{} : SimpleBLE::ByteArray((const char*)data, data_length));
+    } catch (const SimpleBLE::Exception::BaseException& e) {
+        *out_error = e.make_error().release();
+    } catch (const std::exception& e) {
+        *out_error = new Error(ErrorCode::UNCLASSIFIED_EXCEPTION, e.what());
+    } catch (...) {
+        *out_error = new Error(ErrorCode::UNCLASSIFIED_EXCEPTION, "Unknown exception");
+    }
+}
+
+static bool valid_service_uuid(const simpleble_uuid_t& service) {
+    for (size_t i = 0; i < SIMPLEBLE_UUID_STR_LEN - 1; ++i) {
+        const bool separator = i == 8 || i == 13 || i == 18 || i == 23;
+        if (separator ? service.value[i] != '-' : !std::isxdigit(static_cast<unsigned char>(service.value[i]))) {
+            return false;
+        }
+    }
+    return service.value[SIMPLEBLE_UUID_STR_LEN - 1] == '\0';
+}
+
+void simpleble_local_peripheral_set_advertised_service_data(simpleble_local_peripheral_t handle,
+                                                            simpleble_uuid_t service, const uint8_t* data,
+                                                            size_t data_length, simpleble_error_t** out_error) {
+    if (out_error == nullptr) return;
+    simpleble_error_release(out_error);
+
+    if (handle == nullptr) {
+        *out_error = new Error(ErrorCode::INVALID_ARGUMENT, "handle is NULL");
+        return;
+    }
+    if (!valid_service_uuid(service)) {
+        *out_error = new Error(ErrorCode::INVALID_ARGUMENT, "Invalid service UUID");
+        return;
+    }
+    if (data == nullptr && data_length != 0) {
+        *out_error = new Error(ErrorCode::INVALID_ARGUMENT, "data is NULL");
+        return;
+    }
+
+    auto* peripheral = (SimpleBLE::Local::Peripheral*)handle;
+    try {
+        peripheral->set_advertised_service_data(
+            SimpleBLE::BluetoothUUID(service.value),
             data_length == 0 ? SimpleBLE::ByteArray{} : SimpleBLE::ByteArray((const char*)data, data_length));
     } catch (const SimpleBLE::Exception::BaseException& e) {
         *out_error = e.make_error().release();

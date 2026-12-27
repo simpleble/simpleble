@@ -3,11 +3,13 @@ package org.simplejavable;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.simplejavable.LocalCharacteristicCapability.NOTIFY;
 import static org.simplejavable.LocalCharacteristicCapability.READ;
 import static org.simplejavable.LocalCharacteristicCapability.WRITE_REQUEST;
 
+import java.util.List;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.LinkedBlockingQueue;
@@ -110,6 +112,26 @@ class LocalPeripheralTest {
             Peripheral beacon = TestSupport.scanFor(adapter, "Plain Adapter Peripheral");
             assertArrayEquals(new byte[] {0x02, 0x15}, beacon.manufacturerData().get(0x004c));
             assertFalse(beacon.isConnectable());
+        } finally {
+            host.stop();
+        }
+    }
+
+    @Test
+    void advertisesServiceData() throws Exception {
+        Adapter adapter = TestSupport.plainAdapter();
+        LocalPeripheral host = adapter.createLocalPeripheral();
+
+        try {
+            host.setAdvertisedServiceData(SERVICE, new byte[0]);
+            host.setAdvertisedServiceData(SERVICE, new byte[] {0x00, (byte) 0xff});
+            host.start();
+
+            Peripheral beacon = TestSupport.scanFor(adapter, "Plain Adapter Peripheral");
+            List<Service> services = beacon.services();
+            assertEquals(1, services.size());
+            assertEquals(SERVICE.toString(), services.get(0).uuid());
+            assertThrows(OperationFailedException.class, () -> host.setAdvertisedServiceData(SERVICE, new byte[0]));
         } finally {
             host.stop();
         }

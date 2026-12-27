@@ -44,6 +44,13 @@ public sealed class Peripheral : IDisposable
         byte[] input = Buffers.Input(data);
         handle.Execute((nint h, ref nint e) => NativeMethods.simpleble_local_peripheral_set_advertised_manufacturer_data(h, companyId, input, (nuint)data.Length, ref e));
     }
+    /// <summary>Adds service data to the advertisement. Setting data for the same service UUID again replaces it. Call before Start.</summary>
+    public void SetAdvertisedServiceData(string serviceUuid, byte[] data)
+    {
+        var value = new NativeUuid(serviceUuid);
+        byte[] input = Buffers.Input(data);
+        handle.Execute((nint h, ref nint e) => NativeMethods.simpleble_local_peripheral_set_advertised_service_data(h, value, input, (nuint)data.Length, ref e));
+    }
     /// <summary>Chooses whether centrals can connect. Local peripherals are connectable by default. Call before Start.</summary>
     public void SetConnectable(bool connectable) =>
         handle.Execute((nint h, ref nint e) => NativeMethods.simpleble_local_peripheral_set_connectable(h, connectable, ref e));

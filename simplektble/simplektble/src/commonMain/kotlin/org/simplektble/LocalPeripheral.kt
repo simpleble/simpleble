@@ -49,6 +49,12 @@ public class LocalPeripheral internal constructor(private val instanceId: Long) 
         Native.localPeripheralSetAdvertisedManufacturerData(instanceId, companyId, data)
     }
 
+    /** Sets the advertised data for a service UUID, replacing any previous data for that UUID. */
+    @Throws(SimpleKtBleException::class)
+    public fun setAdvertisedServiceData(serviceUuid: BluetoothUUID, data: ByteArray) {
+        Native.localPeripheralSetAdvertisedServiceData(instanceId, serviceUuid.value, data)
+    }
+
     /** Chooses whether centrals can connect. Local peripherals are connectable by default. */
     @Throws(SimpleKtBleException::class)
     public fun setConnectable(connectable: Boolean) {

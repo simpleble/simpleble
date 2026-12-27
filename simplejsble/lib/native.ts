@@ -81,6 +81,7 @@ export interface LocalPeripheralHandle {
   key(): string;
   addAdvertisedService(uuid: string | readonly string[]): void;
   setAdvertisedManufacturerData(companyId: number, data: Uint8Array): void;
+  setAdvertisedServiceData(serviceUuid: string, data: Uint8Array): void;
   setConnectable(connectable: boolean): void;
   setAdvertisementLocalName(name: string | null): void;
   addService(uuid: string): LocalServiceHandle;

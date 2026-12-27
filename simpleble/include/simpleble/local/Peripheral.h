@@ -39,6 +39,13 @@ class SIMPLEBLE_EXPORT Peripheral {
      */
     void set_advertised_manufacturer_data(uint16_t company_id, ByteArray data);
 
+    /**
+     * Add service data to the advertisement.
+     *
+     * Setting data for the same service UUID again replaces it.
+     */
+    void set_advertised_service_data(BluetoothUUID service_uuid, ByteArray data);
+
     /** Choose whether centrals can connect. Local peripherals are connectable by default. */
     void set_connectable(bool connectable);
 

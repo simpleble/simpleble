@@ -85,6 +85,7 @@ Napi::Function LocalPeripheralHandle::define(Napi::Env env) {
                            InstanceMethod<&LocalPeripheralHandle::add_advertised_service>("addAdvertisedService"),
                            InstanceMethod<&LocalPeripheralHandle::set_advertised_manufacturer_data>(
                                "setAdvertisedManufacturerData"),
+                           InstanceMethod<&LocalPeripheralHandle::set_advertised_service_data>("setAdvertisedServiceData"),
                            InstanceMethod<&LocalPeripheralHandle::set_connectable>("setConnectable"),
                            InstanceMethod<&LocalPeripheralHandle::set_advertisement_local_name>(
                                "setAdvertisementLocalName"),
@@ -151,6 +152,15 @@ Napi::Value LocalPeripheralHandle::set_advertised_manufacturer_data(const Napi::
     auto data = to_bytes(info[1]);
     return guard(info.Env(), [&] {
         peripheral_.set_advertised_manufacturer_data(static_cast<uint16_t>(company_id), data);
+        return info.Env().Undefined();
+    });
+}
+
+Napi::Value LocalPeripheralHandle::set_advertised_service_data(const Napi::CallbackInfo& info) {
+    auto uuid = string_argument(info, 0, "UUIDs must be strings");
+    auto data = to_bytes(info[1]);
+    return guard(info.Env(), [&] {
+        peripheral_.set_advertised_service_data(uuid, data);
         return info.Env().Undefined();
     });
 }

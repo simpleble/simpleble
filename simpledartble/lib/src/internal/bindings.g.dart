@@ -1152,6 +1152,31 @@ external void simpleble_local_peripheral_set_advertised_manufacturer_data(
   ffi.Pointer<ffi.Pointer<simpleble_error>> out_error,
 );
 
+/// @brief Adds service data to the advertisement.
+///
+/// @param[in] handle Valid, non-NULL local peripheral handle.
+/// @param[in] service NUL-terminated, 36-character service UUID. Setting data for the same UUID again replaces it.
+/// @param[in] data Bytes to copy. May be NULL when data_length is zero.
+/// @param[in] data_length Number of bytes to copy.
+/// @param[in,out] out_error Required, non-NULL pointer to NULL or an owned error.
+/// @note Configure it before starting the peripheral.
+@ffi.Native<
+  ffi.Void Function(
+    ffi.Pointer<ffi.Void>,
+    simpleble_uuid_t,
+    ffi.Pointer<ffi.Uint8>,
+    ffi.Size,
+    ffi.Pointer<ffi.Pointer<simpleble_error>>,
+  )
+>()
+external void simpleble_local_peripheral_set_advertised_service_data(
+  ffi.Pointer<ffi.Void> handle,
+  simpleble_uuid_t service,
+  ffi.Pointer<ffi.Uint8> data,
+  int data_length,
+  ffi.Pointer<ffi.Pointer<simpleble_error>> out_error,
+);
+
 /// @brief Sets or clears the client connected callback.
 ///
 /// @param[in] handle Valid, non-NULL local peripheral handle.

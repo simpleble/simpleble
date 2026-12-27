@@ -41,6 +41,11 @@ class LocalPeripheral internal constructor(private val instanceId: Long) {
         nativeSetAdvertisedManufacturerData(instanceId, companyId, data)
     }
 
+    /** Sets the advertised data for a service UUID, replacing any previous data for that UUID. */
+    fun setAdvertisedServiceData(serviceUuid: BluetoothUUID, data: ByteArray) {
+        nativeSetAdvertisedServiceData(instanceId, serviceUuid.value, data)
+    }
+
     /** Chooses whether centrals can connect. Local peripherals are connectable by default. */
     fun setConnectable(connectable: Boolean) {
         nativeSetConnectable(instanceId, connectable)
@@ -83,6 +88,7 @@ class LocalPeripheral internal constructor(private val instanceId: Long) {
     private external fun nativeRegister(peripheralId: Long, callback: Callback)
     private external fun nativeAddAdvertisedService(peripheralId: Long, serviceUuids: Array<String>)
     private external fun nativeSetAdvertisedManufacturerData(peripheralId: Long, companyId: Int, data: ByteArray)
+    private external fun nativeSetAdvertisedServiceData(peripheralId: Long, serviceUuid: String, data: ByteArray)
     private external fun nativeSetConnectable(peripheralId: Long, connectable: Boolean)
     private external fun nativeAddService(peripheralId: Long, uuid: String): Long
     private external fun nativeRemoveAllServices(peripheralId: Long)

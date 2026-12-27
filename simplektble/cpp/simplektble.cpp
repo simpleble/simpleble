@@ -844,6 +844,15 @@ extern "C" JNIEXPORT void JNICALL Java_org_simplektble_Native_localPeripheralSet
     });
 }
 
+extern "C" JNIEXPORT void JNICALL Java_org_simplektble_Native_localPeripheralSetAdvertisedServiceData(
+    JNIEnv* env, jobject, jlong peripheral_id, jstring service_uuid, jbyteArray data) {
+    call(env, [peripheral_id, service_uuid, data] {
+        NativeCache::get().local_peripheral(peripheral_id).set_advertised_service_data(
+            SimpleJNI::String<SimpleJNI::LocalRef>(service_uuid).str(),
+            SimpleJNI::ByteArray<SimpleJNI::LocalRef>(data).bytes());
+    });
+}
+
 extern "C" JNIEXPORT void JNICALL Java_org_simplektble_Native_localPeripheralSetConnectable(
     JNIEnv* env, jobject, jlong peripheral_id, jboolean connectable) {
     call(env, [peripheral_id, connectable] {

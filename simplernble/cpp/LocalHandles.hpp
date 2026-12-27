@@ -50,6 +50,7 @@ class HybridLocalPeripheralHandle : public HybridLocalPeripheralHandleSpec {
 
     void addAdvertisedService(const std::vector<std::string>& uuids) override;
     void setAdvertisedManufacturerData(double companyId, const std::shared_ptr<ArrayBuffer>& data) override;
+    void setAdvertisedServiceData(const std::string& serviceUuid, const std::shared_ptr<ArrayBuffer>& data) override;
     void setConnectable(bool connectable) override;
     void setAdvertisementLocalName(const std::optional<std::string>& name) override;
     std::shared_ptr<HybridLocalServiceHandleSpec> addService(const std::string& uuid) override;

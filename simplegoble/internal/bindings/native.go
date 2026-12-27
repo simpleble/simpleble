@@ -84,6 +84,7 @@ type NativeAPI struct {
 	LocalPeripheralRelease            func(uintptr)
 	LocalPeripheralAdvertiseService   func(uintptr, UUID, *uintptr)
 	LocalPeripheralManufacturerData   func(uintptr, uint16, *byte, uintptr, *uintptr)
+	LocalPeripheralServiceData        func(uintptr, UUID, *byte, uintptr, *uintptr)
 	LocalPeripheralSetConnectable     func(uintptr, bool, *uintptr)
 	LocalPeripheralAddService         func(uintptr, UUID, *uintptr) uintptr
 	LocalPeripheralServices           func(uintptr, *uintptr, *uintptr) uintptr
@@ -268,6 +269,7 @@ func Load(path string) error {
 		{"simpleble_local_peripheral_release_handle", &native.LocalPeripheralRelease},
 		{"simpleble_local_peripheral_add_advertised_service", &native.LocalPeripheralAdvertiseService},
 		{"simpleble_local_peripheral_set_advertised_manufacturer_data", &native.LocalPeripheralManufacturerData},
+		{"simpleble_local_peripheral_set_advertised_service_data", &native.LocalPeripheralServiceData},
 		{"simpleble_local_peripheral_set_connectable", &native.LocalPeripheralSetConnectable},
 		{"simpleble_local_peripheral_add_service", &native.LocalPeripheralAddService},
 		{"simpleble_local_peripheral_services", &native.LocalPeripheralServices},

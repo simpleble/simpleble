@@ -527,6 +527,13 @@ internal actual object Native {
         }
     }
 
+    actual fun localPeripheralSetAdvertisedServiceData(peripheralId: Long, serviceUuid: String, data: ByteArray) {
+        val handle = localPeripheral(peripheralId)
+        data.withPointer { pointer, length ->
+            call { simpleble_local_peripheral_set_advertised_service_data(handle, uuid(serviceUuid), pointer, length, it) }
+        }
+    }
+
     actual fun localPeripheralSetConnectable(peripheralId: Long, connectable: Boolean) {
         val handle = localPeripheral(peripheralId)
         call { simpleble_local_peripheral_set_connectable(handle, connectable, it) }

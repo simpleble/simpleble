@@ -150,6 +150,12 @@ void HybridLocalPeripheralHandle::setAdvertisedManufacturerData(double companyId
     guard([&] { peripheral_.set_advertised_manufacturer_data(static_cast<uint16_t>(companyId), value); });
 }
 
+void HybridLocalPeripheralHandle::setAdvertisedServiceData(const std::string& serviceUuid,
+                                                          const std::shared_ptr<ArrayBuffer>& data) {
+    auto value = to_bytes(data);
+    guard([&] { peripheral_.set_advertised_service_data(serviceUuid, value); });
+}
+
 void HybridLocalPeripheralHandle::setConnectable(bool connectable) {
     guard([&] { peripheral_.set_connectable(connectable); });
 }

@@ -5,6 +5,7 @@
 #include <functional>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <set>
 #include <vector>
 
@@ -29,6 +30,7 @@ class ServiceWindows : public ServiceBase, public std::enable_shared_from_this<S
                                                            std::set<CharacteristicCapability> capabilities) override;
     std::vector<std::shared_ptr<CharacteristicBase>> characteristics() override;
 
+    void set_service_data(std::optional<ByteArray> service_data);
     void freeze();
     void unfreeze();
     void create_native(SessionObserver session_observer, std::shared_ptr<std::atomic_bool> active);
@@ -56,6 +58,7 @@ class ServiceWindows : public ServiceBase, public std::enable_shared_from_this<S
 
     BluetoothUUID _uuid;
     std::vector<std::shared_ptr<CharacteristicWindows>> _characteristics;
+    std::optional<ByteArray> _service_data;
     std::shared_ptr<NativeState> _native;
     mutable std::mutex _mutex;
     bool _frozen{false};

@@ -50,6 +50,13 @@ export class LocalPeripheral extends NativeEmitter<LocalPeripheralEvents> {
     sync(() => this.#handle.setAdvertisedManufacturerData(companyId, buffer));
   }
 
+  /** Sets the advertised data for a service UUID, replacing any previous data for that UUID. */
+  setAdvertisedServiceData(serviceUuid: string, data: Uint8Array): void {
+    if (typeof serviceUuid !== 'string') throw new TypeError('UUIDs must be strings');
+    const buffer = arrayBuffer(data);
+    sync(() => this.#handle.setAdvertisedServiceData(serviceUuid, buffer));
+  }
+
   /** Whether clients can connect, true by default. */
   setConnectable(connectable: boolean): void {
     if (typeof connectable !== 'boolean') throw new TypeError('connectable must be a boolean');

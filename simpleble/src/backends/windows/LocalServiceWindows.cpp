@@ -44,6 +44,14 @@ std::vector<std::shared_ptr<CharacteristicBase>> ServiceWindows::characteristics
     return {_characteristics.begin(), _characteristics.end()};
 }
 
+void ServiceWindows::set_service_data(std::optional<ByteArray> service_data) {
+    std::scoped_lock lock(_mutex);
+    if (_frozen) {
+        throw Exception::OperationFailed("The local service cannot be changed while its peripheral is started.");
+    }
+    _service_data = std::move(service_data);
+}
+
 void ServiceWindows::freeze() {
     std::scoped_lock lock(_mutex);
     _frozen = true;
@@ -103,7 +111,13 @@ void ServiceWindows::destroy_native() noexcept {
 }
 
 void ServiceWindows::start_advertising() {
-    const auto native = _native_state();
+    std::shared_ptr<NativeState> native;
+    std::optional<ByteArray> service_data;
+    {
+        std::scoped_lock lock(_mutex);
+        native = _native;
+        service_data = _service_data;
+    }
     if (!native) {
         throw Exception::OperationFailed(fmt::format("Local service {} is not active.", _uuid));
     }
@@ -111,6 +125,9 @@ void ServiceWindows::start_advertising() {
     auto parameters = GattServiceProviderAdvertisingParameters();
     parameters.IsConnectable(true);
     parameters.IsDiscoverable(true);
+    if (service_data.has_value()) {
+        parameters.ServiceData(bytearray_to_ibuffer(*service_data));
+    }
     {
         std::scoped_lock lock(native->advertisement_mutex);
         native->advertisement_status = AdvertisementStatus::Created;

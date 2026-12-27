@@ -293,6 +293,8 @@ var
     service: simpleble_uuid_t; var out_error: psimpleble_error_t); cdecl;
   simpleble_local_peripheral_set_advertised_manufacturer_data: procedure(handle: simpleble_local_peripheral_t;
     company_id: UInt16; data: PByte; data_length: NativeUInt; var out_error: psimpleble_error_t); cdecl;
+  simpleble_local_peripheral_set_advertised_service_data: procedure(handle: simpleble_local_peripheral_t;
+    service: simpleble_uuid_t; data: PByte; data_length: NativeUInt; var out_error: psimpleble_error_t); cdecl;
   simpleble_local_peripheral_set_connectable: procedure(handle: simpleble_local_peripheral_t; connectable: Boolean;
     var out_error: psimpleble_error_t); cdecl;
   simpleble_local_peripheral_add_service: function(handle: simpleble_local_peripheral_t; uuid: simpleble_uuid_t;
@@ -539,6 +541,8 @@ begin
   Bind(simpleble_local_peripheral_add_advertised_service, 'simpleble_local_peripheral_add_advertised_service');
   Bind(simpleble_local_peripheral_set_advertised_manufacturer_data,
     'simpleble_local_peripheral_set_advertised_manufacturer_data');
+  Bind(simpleble_local_peripheral_set_advertised_service_data,
+    'simpleble_local_peripheral_set_advertised_service_data');
   Bind(simpleble_local_peripheral_set_connectable, 'simpleble_local_peripheral_set_connectable');
   Bind(simpleble_local_peripheral_add_service, 'simpleble_local_peripheral_add_service');
   Bind(simpleble_local_peripheral_services, 'simpleble_local_peripheral_services');

@@ -152,6 +152,8 @@ internal actual object Native {
 
     actual external fun localPeripheralSetAdvertisedManufacturerData(peripheralId: Long, companyId: Int, data: ByteArray)
 
+    actual external fun localPeripheralSetAdvertisedServiceData(peripheralId: Long, serviceUuid: String, data: ByteArray)
+
     actual external fun localPeripheralSetConnectable(peripheralId: Long, connectable: Boolean)
 
     actual external fun localPeripheralSetAdvertisementLocalName(peripheralId: Long, name: String?)

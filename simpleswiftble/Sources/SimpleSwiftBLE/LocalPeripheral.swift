@@ -38,6 +38,16 @@ public final class LocalPeripheral: Sendable {
         }
     }
 
+    /// Sets the advertised data for a service UUID. CoreBluetooth throws `operationNotSupported`.
+    public func setAdvertisedServiceData(service: BluetoothUUID, data: Data) throws {
+        try data.withUnsafeBytes { bytes in
+            try check {
+                simpleble_local_peripheral_set_advertised_service_data(
+                    handle.raw, nativeUUID(service), bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, $0)
+            }
+        }
+    }
+
     /// Advertises without accepting connections when false, as a beacon does. CoreBluetooth advertisements are always
     /// connectable, so there false throws `operationNotSupported`.
     public func setConnectable(_ connectable: Bool) throws {

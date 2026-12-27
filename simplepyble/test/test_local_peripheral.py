@@ -189,6 +189,21 @@ def test_local_manufacturer_data_and_connectability(host):
     assert peer.is_connectable() is False
 
 
+def test_local_advertised_service_data(host):
+    adapter = simplepyble.Adapter.get_adapters()[0]
+    payload = b"\x00\x7f\x80\xff"
+    host.set_advertised_service_data(SERVICE, b"\x01")
+    host.set_advertised_service_data(service_uuid=SERVICE, data=bytearray(payload))
+    host.set_advertised_service_data(DYNAMIC, b"")
+    host.start()
+
+    with pytest.raises(RuntimeError, match="cannot change while started"):
+        host.set_advertised_service_data(SERVICE, b"")
+
+    peer = scan_for(adapter, HOST_NAME)
+    assert {s.uuid(): s.data() for s in peer.services()} == {SERVICE: payload, DYNAMIC: b""}
+
+
 def test_local_read_callback_errors_fail_the_read(host):
     adapter = simplepyble.Adapter.get_adapters()[0]
     _, dynamic = configure(host)
@@ -281,6 +296,7 @@ def test_async_local_peripheral_loopback():
     async def run():
         adapter = aio.Adapter.get_adapters()[0]
         local = adapter.create_local_peripheral()
+        local.set_advertised_service_data(SERVICE, memoryview(b"\x00\xff"))
         service = local.add_service(SERVICE)
         value = service.add_characteristic(VALUE, [Capability.READ, Capability.WRITE_REQUEST, Capability.NOTIFY])
         dynamic = service.add_characteristic(DYNAMIC, [Capability.READ])
@@ -315,6 +331,7 @@ def test_async_local_peripheral_loopback():
             await adapter.scan_stop()
             adapter.set_callback_on_scan_found(None)
             peer = next(p for p in adapter.scan_get_results() if p.identifier() == HOST_NAME)
+            assert {s.uuid(): s.data() for s in peer.services()} == {SERVICE: b"\x00\xff"}
 
             async with peer:
                 await peer.connect()

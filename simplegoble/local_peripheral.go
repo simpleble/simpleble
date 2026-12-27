@@ -72,6 +72,18 @@ func (p *LocalPeripheral) SetAdvertisedManufacturerData(companyID uint16, data [
 	})
 }
 
+// SetAdvertisedServiceData adds service data to the advertisement before Start.
+// Setting data for the same service UUID again replaces it.
+func (p *LocalPeripheral) SetAdvertisedServiceData(serviceUUID string, data []byte) error {
+	uuid, err := bindings.NewUUID(serviceUUID)
+	if err != nil {
+		return err
+	}
+	return bindings.Command(p.handle, func(native *bindings.NativeAPI, nativeHandle uintptr, nativeError *uintptr) {
+		native.LocalPeripheralServiceData(nativeHandle, uuid, bindings.InputBytes(data), uintptr(len(data)), nativeError)
+	})
+}
+
 // SetConnectable chooses whether centrals can connect, before Start. Local peripherals are connectable by default.
 func (p *LocalPeripheral) SetConnectable(connectable bool) error {
 	return bindings.Command(p.handle, func(native *bindings.NativeAPI, nativeHandle uintptr, nativeError *uintptr) {

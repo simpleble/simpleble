@@ -340,6 +340,7 @@ type
     destructor Destroy; override;
     procedure AddAdvertisedService(const Uuid: string);
     procedure SetAdvertisedManufacturerData(CompanyId: Word; const Data: TBytes);
+    procedure SetAdvertisedServiceData(const Service: string; const Data: TBytes);
     procedure SetConnectable(Connectable: Boolean);
     // Sets the name in the advertisement on macOS and Linux, before Start. The system's Bluetooth name stays the
     // same. Other platforms raise EBleOperationNotSupported.

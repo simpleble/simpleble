@@ -955,6 +955,16 @@ void Bindings::RustyLocalPeripheral::set_advertised_manufacturer_data(uint16_t c
     }
 }
 
+void Bindings::RustyLocalPeripheral::set_advertised_service_data(rust::Str service_uuid,
+                                                                rust::Slice<const uint8_t> data,
+                                                                RustyError& error) const {
+    try {
+        _internal->set_advertised_service_data(std::string(service_uuid), SimpleBLE::ByteArray(data.data(), data.size()));
+    } catch (...) {
+        report_exception(error);
+    }
+}
+
 void Bindings::RustyLocalPeripheral::set_connectable(bool connectable, RustyError& error) const {
     try {
         _internal->set_connectable(connectable);

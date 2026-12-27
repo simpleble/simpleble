@@ -190,6 +190,8 @@ internal expect object Native {
 
     fun localPeripheralSetAdvertisedManufacturerData(peripheralId: Long, companyId: Int, data: ByteArray)
 
+    fun localPeripheralSetAdvertisedServiceData(peripheralId: Long, serviceUuid: String, data: ByteArray)
+
     fun localPeripheralSetConnectable(peripheralId: Long, connectable: Boolean)
 
     fun localPeripheralSetAdvertisementLocalName(peripheralId: Long, name: String?)

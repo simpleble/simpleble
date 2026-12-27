@@ -298,6 +298,8 @@ class RustyLocalPeripheral {
     void add_advertised_service(rust::Str uuid, RustyError& error) const;
     void set_advertised_manufacturer_data(uint16_t company_id, rust::Slice<const uint8_t> data,
     RustyError& error) const;
+    void set_advertised_service_data(rust::Str service_uuid, rust::Slice<const uint8_t> data,
+                                     RustyError& error) const;
     void set_connectable(bool connectable, RustyError& error) const;
     std::unique_ptr<Bindings::RustyLocalService> add_service(rust::Str uuid, RustyError& error) const;
     void remove_all_services(RustyError& error) const;

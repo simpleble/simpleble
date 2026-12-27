@@ -854,6 +854,8 @@ begin
     Value.OnUnsubscribed := Recorder.LocalUnsubscribe;
     Local.AddAdvertisedService(HostService);
     Local.SetAdvertisedManufacturerData($FFFF, Bytes([1, 2]));
+    Local.SetAdvertisedServiceData(HostService, nil);
+    Local.SetAdvertisedServiceData(HostService, Bytes([$00, $7F, $80, $FF]));
     Local.SetConnectable(True);
     Local.OnClientConnected := Recorder.ClientConnect;
     Local.OnClientDisconnected := Recorder.ClientDisconnect;
@@ -867,6 +869,7 @@ begin
       CheckEquals($FFFF, Data[0].CompanyId, 'advertised company identifier');
       CheckBytes(Bytes([1, 2]), Data[0].Data, 'advertised manufacturer data');
       Check(FindService(Host.Services, HostService, Service), 'service not advertised');
+      CheckBytes(Bytes([$00, $7F, $80, $FF]), Service.Data, 'advertised service data');
       Host.Connect;
       try
         WaitFor(Recorder.ClientConnected, 'OnClientConnected');

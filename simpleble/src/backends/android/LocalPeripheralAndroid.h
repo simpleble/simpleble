@@ -34,6 +34,7 @@ class PeripheralAndroid : public PeripheralBase, public std::enable_shared_from_
     void add_advertised_service(BluetoothUUID service_uuid) override;
     void add_advertised_service(std::vector<BluetoothUUID> service_uuids) override;
     void set_advertised_manufacturer_data(uint16_t company_id, ByteArray data) override;
+    void set_advertised_service_data(BluetoothUUID service_uuid, ByteArray data) override;
     void set_connectable(bool connectable) override;
     std::shared_ptr<ServiceBase> add_service(BluetoothUUID uuid) override;
     std::vector<std::shared_ptr<ServiceBase>> services() override;
@@ -70,6 +71,7 @@ class PeripheralAndroid : public PeripheralBase, public std::enable_shared_from_
 
     std::vector<BluetoothUUID> _advertised_service_uuids;
     std::map<uint16_t, ByteArray> _advertised_manufacturer_data;
+    std::map<BluetoothUUID, ByteArray> _advertised_service_data;
     bool _connectable = true;
     std::vector<std::shared_ptr<ServiceAndroid>> _services;
     std::map<JavaObject, std::weak_ptr<CharacteristicAndroid>, JavaObjectComparator> _characteristics;

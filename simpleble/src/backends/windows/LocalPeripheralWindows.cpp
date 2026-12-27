@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <chrono>
 #include <exception>
+#include <optional>
 #include <utility>
 
 #include <simpleble/Exceptions.h>
@@ -88,6 +89,12 @@ void PeripheralWindows::set_advertised_manufacturer_data(uint16_t company_id, By
     _advertised_manufacturer_data[company_id] = std::move(data);
 }
 
+void PeripheralWindows::set_advertised_service_data(BluetoothUUID service_uuid, ByteArray data) {
+    std::scoped_lock lock(_lifecycle_mutex);
+    _ensure_mutable();
+    _advertised_service_data[std::move(service_uuid)] = std::move(data);
+}
+
 void PeripheralWindows::set_connectable(bool connectable) {
     std::scoped_lock lock(_lifecycle_mutex);
     _ensure_mutable();
@@ -118,13 +125,13 @@ void PeripheralWindows::start() {
     if (_started.load()) {
         return;
     }
-    if (_services.empty() && _advertised_manufacturer_data.empty()) {
+    if (_services.empty() && _advertised_manufacturer_data.empty() && _advertised_service_data.empty()) {
         throw Exception::OperationFailed(
             "Windows peripheral mode requires at least one local service or manufacturer data.");
     }
     if (_services.empty()) {
-        // Only a publisher can advertise the manufacturer data, and its advertisements aren't connectable.
-        if (_connectable) {
+        // Publishers aren't connectable and Windows reserves all service data sections for GATT providers.
+        if (_connectable || !_advertised_service_data.empty()) {
             throw Exception::OperationNotSupported();
         }
         // A publisher can't advertise service UUIDs, as Windows reserves them for GATT service providers.
@@ -153,9 +160,7 @@ void PeripheralWindows::start() {
         throw Exception::OperationNotSupported();
     }
 
-    std::vector<std::shared_ptr<ServiceWindows>> publication_order;
-    publication_order.reserve(_services.size());
-    for (const auto& requested_uuid : _advertised_service_uuids) {
+    const auto hosted_service = [this](const BluetoothUUID& requested_uuid) {
         const auto requested_guid = uuid_to_guid(requested_uuid);
         const auto service = std::find_if(_services.begin(), _services.end(), [&](const auto& candidate) {
             return uuid_to_guid(candidate->uuid()) == requested_guid;
@@ -164,8 +169,25 @@ void PeripheralWindows::start() {
             throw Exception::OperationFailed(
                 fmt::format("Advertised service UUID {} is not hosted by this local peripheral.", requested_uuid));
         }
-        if (std::find(publication_order.begin(), publication_order.end(), *service) == publication_order.end()) {
-            publication_order.push_back(*service);
+        return *service;
+    };
+
+    std::map<std::shared_ptr<ServiceWindows>, const ByteArray*> service_data;
+    for (const auto& [uuid, data] : _advertised_service_data) {
+        service_data.emplace(hosted_service(uuid), &data);
+    }
+    if (!service_data.empty() && !winrt::Windows::Foundation::Metadata::ApiInformation::IsPropertyPresent(
+            L"Windows.Devices.Bluetooth.GenericAttributeProfile.GattServiceProviderAdvertisingParameters",
+            L"ServiceData")) {
+        throw Exception::OperationNotSupported();
+    }
+
+    std::vector<std::shared_ptr<ServiceWindows>> publication_order;
+    publication_order.reserve(_services.size());
+    for (const auto& requested_uuid : _advertised_service_uuids) {
+        const auto service = hosted_service(requested_uuid);
+        if (std::find(publication_order.begin(), publication_order.end(), service) == publication_order.end()) {
+            publication_order.push_back(service);
         }
     }
     for (const auto& service : _services) {
@@ -196,6 +218,8 @@ void PeripheralWindows::start() {
 
     try {
         for (const auto& service : _services) {
+            const auto it = service_data.find(service);
+            service->set_service_data(it == service_data.end() ? std::nullopt : std::optional<ByteArray>(*it->second));
             service->freeze();
             service->create_native(session_observer, run->active);
         }

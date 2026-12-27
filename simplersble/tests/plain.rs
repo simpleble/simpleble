@@ -355,6 +355,30 @@ async fn local_manufacturer_data_and_connectability() {
     local.stop().unwrap();
 }
 
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn local_advertised_service_data() {
+    let _serial = SERIAL.lock().await;
+    const SERVICE: &str = "0000a500-0000-1000-8000-00805f9b34fb";
+    const EMPTY: &str = "0000a510-0000-1000-8000-00805f9b34fb";
+    let payload = [0x00, 0x7f, 0x80, 0xff];
+
+    let adapter = plain_adapter();
+    let local = adapter.create_local_peripheral().unwrap();
+    local.set_advertised_service_data(SERVICE, &[0x01]).unwrap();
+    local.set_advertised_service_data(SERVICE, &payload).unwrap();
+    local.set_advertised_service_data(EMPTY, &[]).unwrap();
+    local.start().unwrap();
+    let error = local.set_advertised_service_data(SERVICE, &[]).unwrap_err();
+    assert_eq!(error.code(), ErrorCode::OperationFailed);
+
+    let peer = find_peripheral(&adapter, SERVICE).await;
+    let services = peer.services().unwrap();
+    assert_eq!(services.len(), 2);
+    assert_eq!(services.iter().find(|s| s.uuid() == SERVICE).unwrap().data(), payload);
+    assert!(services.iter().find(|s| s.uuid() == EMPTY).unwrap().data().is_empty());
+    local.stop().unwrap();
+}
+
 #[tokio::test]
 async fn local_configuration_is_frozen_while_started() {
     let _serial = SERIAL.lock().await;

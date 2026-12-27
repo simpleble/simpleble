@@ -218,6 +218,26 @@ class PlainBackendIntegrationTest {
     }
 
     @Test
+    fun localAdvertisedServiceData() = runBlocking {
+        val activeAdapter = Adapter.getAdapters().single()
+        adapter = activeAdapter
+        val local = activeAdapter.createLocalPeripheral()
+        val serviceUuid = BluetoothUUID("0000fff0-0000-1000-8000-00805f9b34fb")
+        local.setAdvertisedServiceData(serviceUuid, byteArrayOf())
+        local.setAdvertisedServiceData(serviceUuid, byteArrayOf(0x00, 0xff.toByte()))
+        try {
+            local.start()
+            activeAdapter.scanFor(250)
+            val beacon = activeAdapter.scanGetResults().single { it.identifier == "Plain Adapter Peripheral" }
+            val service = beacon.services().single()
+            assertEquals(serviceUuid, service.uuid)
+            assertContentEquals(byteArrayOf(0x00, 0xff.toByte()), service.data)
+        } finally {
+            local.stop()
+        }
+    }
+
+    @Test
     fun localManufacturerDataWithoutConnections() = runBlocking {
         val activeAdapter = Adapter.getAdapters().single()
         adapter = activeAdapter

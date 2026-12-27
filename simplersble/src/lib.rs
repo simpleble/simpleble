@@ -457,6 +457,12 @@ mod ffi {
             data: &[u8],
             error: &mut RustyError,
         );
+        fn set_advertised_service_data(
+            self: &RustyLocalPeripheral,
+            service_uuid: &str,
+            data: &[u8],
+            error: &mut RustyError,
+        );
         fn set_connectable(self: &RustyLocalPeripheral, connectable: bool, error: &mut RustyError);
         fn add_service(self: &RustyLocalPeripheral, uuid: &str, error: &mut RustyError) -> UniquePtr<RustyLocalService>;
         fn remove_all_services(self: &RustyLocalPeripheral, error: &mut RustyError);

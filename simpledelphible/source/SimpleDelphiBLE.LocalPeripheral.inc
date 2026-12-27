@@ -108,6 +108,18 @@ begin
   Call.Leave;
 end;
 
+procedure TBleLocalPeripheral.SetAdvertisedServiceData(const Service: string; const Data: TBytes);
+var
+  Call: TNativeCall;
+  NativeUuid: simpleble_uuid_t;
+begin
+  NativeUuid := ToUuid(Service);
+  Call.Enter;
+  simpleble_local_peripheral_set_advertised_service_data(FHandle, NativeUuid, DataPointer(Data), Length(Data),
+    Call.Error);
+  Call.Leave;
+end;
+
 procedure TBleLocalPeripheral.SetConnectable(Connectable: Boolean);
 var
   Call: TNativeCall;

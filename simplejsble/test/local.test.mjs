@@ -29,6 +29,8 @@ before(async () => {
   service = host.addService(SERVICE);
   value = service.addCharacteristic(VALUE, ['read', 'writeRequest', 'notify']);
   await value.setValue(Buffer.from([0x00, 0xff]));
+  host.setAdvertisedServiceData(SERVICE, Buffer.from([0x01]));
+  host.setAdvertisedServiceData(SERVICE, new Uint8Array([0x00, 0x80, 0xff]));
   await host.start();
 
   const found = new Promise(resolve => {
@@ -56,6 +58,15 @@ test('a local peripheral keeps one object per native object and converts its cha
 
   assert.equal(host.isStarted(), true);
   assert.equal(await host.isAdvertising(), true);
+});
+
+test('a scan returns the latest advertised data for the service UUID', () => {
+  const services = peer.services();
+  assert.equal(services.length, 1);
+  assert.equal(services[0].uuid, SERVICE);
+  assert.deepEqual(services[0].data, Buffer.from([0x00, 0x80, 0xff]));
+  assert.throws(() => host.setAdvertisedServiceData(1, Buffer.alloc(0)), TypeError);
+  assert.throws(() => host.setAdvertisedServiceData(SERVICE, [1]), TypeError);
 });
 
 test('central operations reach the local events', async () => {

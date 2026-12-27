@@ -97,6 +97,7 @@ export interface LocalServiceHandle extends Native {
 export interface LocalPeripheralHandle extends Native {
   addAdvertisedService(uuids: string[]): void;
   setAdvertisedManufacturerData(companyId: number, data: ArrayBuffer): void;
+  setAdvertisedServiceData(serviceUuid: string, data: ArrayBuffer): void;
   setConnectable(connectable: boolean): void;
   setAdvertisementLocalName(name: string | undefined): void;
   addService(uuid: string): LocalServiceHandle;

@@ -178,6 +178,37 @@ public sealed class LocalAndConfigurationTests
     }
 
     [Fact]
+    public void PlainHostAdvertisesServiceData()
+    {
+        const string emptyService = "0000a510-0000-1000-8000-00805f9b34fb";
+        byte[] payload = [0, 0x7f, 0x80, 0xff];
+        var adapters = Adapter.GetAdapters();
+        try
+        {
+            using var host = adapters[0].CreateLocalPeripheral();
+            host.SetAdvertisedServiceData(GattTests.Uuid, [1]);
+            host.SetAdvertisedServiceData(GattTests.Uuid, payload);
+            host.SetAdvertisedServiceData(emptyService, []);
+            host.Start();
+            var error = Assert.Throws<BleException>(() => host.SetAdvertisedServiceData(GattTests.Uuid, []));
+            Assert.Equal(BleErrorCode.OperationFailed, error.Code);
+
+            adapters[0].ScanFor(TimeSpan.FromMilliseconds(250));
+            var peers = adapters[0].ScanGetResults();
+            try
+            {
+                var peer = Assert.Single(peers, p => p.Identifier == "Plain Adapter Peripheral");
+                var services = peer.Services;
+                Assert.Equal(payload, Assert.Single(services, s => s.Uuid == GattTests.Uuid).Data);
+                Assert.Empty(Assert.Single(services, s => s.Uuid == emptyService).Data);
+                host.Stop();
+            }
+            finally { foreach (var peer in peers) peer.Dispose(); }
+        }
+        finally { foreach (var adapter in adapters) adapter.Dispose(); }
+    }
+
+    [Fact]
     public async Task PlainHostAliasesFollowUuidsNotPositions()
     {
         var adapters = Adapter.GetAdapters();

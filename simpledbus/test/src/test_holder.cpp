@@ -136,6 +136,16 @@ TEST(Holder, ArrayHeterogeneous) {
     EXPECT_EQ(h.represent(), "Array:\n  42\n  Hello, world!\n");
 }
 
+TEST(Holder, DictionaryOfByteArrays) {
+    const std::map<std::string, std::vector<uint8_t>> data{{"empty", {}}, {"bytes", {0x00, 0xff}}};
+    Holder h = Holder::create(data);
+    EXPECT_EQ(h.signature(), "a{sv}");
+
+    auto dict = h.get<std::map<std::string, Holder>>();
+    EXPECT_EQ(dict.at("empty").signature(), "ay");
+    EXPECT_EQ(dict.at("bytes").signature(), "ay");
+}
+
 TEST(Holder, DictionaryHomogeneousString) {
     Holder h = Holder::create<std::map<std::string, Holder>>();
 

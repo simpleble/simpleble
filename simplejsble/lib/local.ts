@@ -51,6 +51,11 @@ export class LocalPeripheral extends EventEmitter<LocalPeripheralEvents> {
     this.#handle.setAdvertisedManufacturerData(companyId, data);
   }
 
+  /** Sets the advertised data for a service UUID, replacing any previous data for that UUID. */
+  setAdvertisedServiceData(serviceUuid: string, data: Uint8Array): void {
+    this.#handle.setAdvertisedServiceData(serviceUuid, data);
+  }
+
   /** Whether clients can connect, true by default. */
   setConnectable(connectable: boolean): void {
     this.#handle.setConnectable(connectable);

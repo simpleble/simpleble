@@ -1,5 +1,7 @@
 #include <simpleble/local/Peripheral.h>
 
+#include <algorithm>
+#include <cctype>
 #include <utility>
 
 #include "BuildVec.h"
@@ -34,6 +36,12 @@ void Peripheral::add_advertised_service(std::vector<BluetoothUUID> service_uuids
 
 void Peripheral::set_advertised_manufacturer_data(uint16_t company_id, ByteArray data) {
     (*this)->set_advertised_manufacturer_data(company_id, std::move(data));
+}
+
+void Peripheral::set_advertised_service_data(BluetoothUUID service_uuid, ByteArray data) {
+    std::transform(service_uuid.begin(), service_uuid.end(), service_uuid.begin(),
+                   [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+    (*this)->set_advertised_service_data(std::move(service_uuid), std::move(data));
 }
 
 void Peripheral::set_connectable(bool connectable) { (*this)->set_connectable(connectable); }

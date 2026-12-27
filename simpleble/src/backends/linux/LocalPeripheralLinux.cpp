@@ -57,6 +57,12 @@ void PeripheralLinux::set_advertised_manufacturer_data(uint16_t company_id, Byte
     _advertised_manufacturer_data[company_id] = std::move(data);
 }
 
+void PeripheralLinux::set_advertised_service_data(BluetoothUUID service_uuid, ByteArray data) {
+    std::scoped_lock lock(_lifecycle_mutex);
+    _ensure_mutable();
+    _advertised_service_data[std::move(service_uuid)] = std::move(data);
+}
+
 void PeripheralLinux::set_connectable(bool connectable) {
     std::scoped_lock lock(_lifecycle_mutex);
     _ensure_mutable();
@@ -129,6 +135,9 @@ void PeripheralLinux::start() {
     }
     if (!_advertised_manufacturer_data.empty()) {
         _bluez_advertisement->manufacturer_data(_advertised_manufacturer_data);
+    }
+    if (!_advertised_service_data.empty()) {
+        _bluez_advertisement->service_data(_advertised_service_data);
     }
 
     for (const auto& service : _services) {

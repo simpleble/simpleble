@@ -21,6 +21,7 @@ class AdvertiseData {
         Builder();
         Builder& addServiceUuid(const ParcelUUID& uuid);
         Builder& addManufacturerData(uint16_t manufacturer_id, const std::vector<uint8_t>& data);
+        Builder& addServiceData(const ParcelUUID& uuid, const std::vector<uint8_t>& data);
         Builder& setIncludeDeviceName(bool include);
         AdvertiseData build();
 
@@ -30,6 +31,7 @@ class AdvertiseData {
         static jmethodID _constructor;
         static jmethodID _add_service_uuid;
         static jmethodID _add_manufacturer_data;
+        static jmethodID _add_service_data;
         static jmethodID _set_include_device_name;
         static jmethodID _build;
         static const SimpleJNI::JNIDescriptor descriptor;

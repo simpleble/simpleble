@@ -162,6 +162,7 @@ class LocalDevice final : public Device, public std::enable_shared_from_this<Loc
 
     std::vector<BluetoothUUID> advertised;
     std::map<uint16_t, ByteArray> manufacturer_data;
+    std::map<BluetoothUUID, ByteArray> service_data;
     bool connectable = true;
     std::map<BluetoothUUID, std::shared_ptr<ServiceSimulator>> services;
 
@@ -286,6 +287,7 @@ void LocalDevice::start() {
             }
         }
         internal()->advertisement.manufacturer_data = manufacturer_data;
+        internal()->advertisement.service_data = service_data;
         internal()->advertisement.connectable = connectable;
     }
 
@@ -425,6 +427,13 @@ class PeripheralSimulator final : public PeripheralBase {
         device_->require_stopped();
 
         device_->manufacturer_data[company_id] = std::move(data);
+    }
+
+    void set_advertised_service_data(BluetoothUUID uuid, ByteArray data) override {
+        std::lock_guard<std::mutex> lock(device_->mutex);
+        device_->require_stopped();
+
+        device_->service_data[std::move(uuid)] = std::move(data);
     }
 
     void set_connectable(bool connectable) override {

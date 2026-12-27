@@ -30,6 +30,8 @@ void main() {
       CharacteristicCapability.notify,
     });
     await value.setValue(Uint8List.fromList([0x00, 0xff]));
+    host.setAdvertisedServiceData(serviceUuid, Uint8List(0));
+    host.setAdvertisedServiceData(serviceUuid, Uint8List.fromList([0x00, 0x7f, 0x80, 0xff]));
     await host.start();
 
     final found = adapter.onScanFound.firstWhere((peripheral) => peripheral.identifier == 'Plain Adapter Peripheral');
@@ -57,6 +59,12 @@ void main() {
 
     expect(host.isStarted, isTrue);
     expect(await host.isAdvertising(), isTrue);
+  });
+
+  test('a scan returns the latest advertised data for the service UUID', () {
+    final advertised = peer.services().single;
+    expect(advertised.uuid, serviceUuid);
+    expect(advertised.data, [0x00, 0x7f, 0x80, 0xff]);
   });
 
   test('central operations reach the local events', () async {

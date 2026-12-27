@@ -66,6 +66,10 @@ void PeripheralMac::set_advertised_manufacturer_data(uint16_t, ByteArray) {
     throw Exception::OperationNotSupported();
 }
 
+void PeripheralMac::set_advertised_service_data(BluetoothUUID, ByteArray) {
+    throw Exception::OperationNotSupported();
+}
+
 void PeripheralMac::set_connectable(bool connectable) {
     // CoreBluetooth advertisements are always connectable.
     if (!connectable) {

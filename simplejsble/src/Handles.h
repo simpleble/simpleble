@@ -150,6 +150,7 @@ class LocalPeripheralHandle : public Napi::ObjectWrap<LocalPeripheralHandle> {
     Napi::Value key(const Napi::CallbackInfo& info);
     Napi::Value add_advertised_service(const Napi::CallbackInfo& info);
     Napi::Value set_advertised_manufacturer_data(const Napi::CallbackInfo& info);
+    Napi::Value set_advertised_service_data(const Napi::CallbackInfo& info);
     Napi::Value set_connectable(const Napi::CallbackInfo& info);
     Napi::Value set_advertisement_local_name(const Napi::CallbackInfo& info);
     Napi::Value add_service(const Napi::CallbackInfo& info);

@@ -389,6 +389,9 @@ class LocalPeripheral:
     def set_advertised_manufacturer_data(self, company_id: int, data: bytes | bytearray | memoryview):
         self._internal.set_advertised_manufacturer_data(company_id, data)
 
+    def set_advertised_service_data(self, service_uuid: str, data: bytes | bytearray | memoryview) -> None:
+        self._internal.set_advertised_service_data(service_uuid, data)
+
     def set_connectable(self, connectable: bool):
         self._internal.set_connectable(connectable)
 

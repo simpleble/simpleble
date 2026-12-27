@@ -388,6 +388,33 @@ TEST_F(Plain, LocalManufacturerDataAndConnectability) {
     local.stop();
 }
 
+TEST_F(Plain, LocalAdvertisedServiceData) {
+    auto local = adapter.create_local_peripheral();
+    local.add_service(SERVICE);
+    local.set_advertised_service_data(SERVICE, ByteArray{0x01});
+    const ByteArray payload{0x00, 0x7f, 0x80, 0xff};
+    local.set_advertised_service_data("0000FFF0-0000-1000-8000-00805F9B34FB", payload);
+    local.start();
+    EXPECT_THROW(local.set_advertised_service_data(SERVICE, ByteArray{}), Exception::OperationFailed);
+
+    auto services = discover("Plain Adapter Peripheral").services();
+    ASSERT_EQ(services.size(), 1u);
+    EXPECT_EQ(services.front().uuid(), SERVICE);
+    EXPECT_EQ(services.front().data(), payload);
+    local.stop();
+    EXPECT_THROW(discover("Plain Adapter Peripheral"), std::runtime_error);
+
+    local.remove_all_services();
+    local.set_connectable(false);
+    local.set_advertised_service_data(SERVICE, ByteArray{});
+    local.start();
+    services = discover("Plain Adapter Peripheral").services();
+    ASSERT_EQ(services.size(), 1u);
+    EXPECT_EQ(services.front().uuid(), SERVICE);
+    EXPECT_TRUE(services.front().data().empty());
+    local.stop();
+}
+
 TEST_F(Plain, LocalSubscriptionsCountClientsAndDisconnects) {
     Simulation::Environment environment;
     environment.add_adapter("Host", "00:00:00:00:00:01");

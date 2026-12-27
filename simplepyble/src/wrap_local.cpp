@@ -97,6 +97,12 @@ constexpr auto kDocsLocalPeripheralSetAdvertisedManufacturerData = R"pbdoc(
     Setting data for the same company identifier again replaces it.
 )pbdoc";
 
+constexpr auto kDocsLocalPeripheralSetAdvertisedServiceData = R"pbdoc(
+    Add service data to the advertisement
+
+    Setting data for the same service UUID again replaces it.
+)pbdoc";
+
 constexpr auto kDocsLocalPeripheralSetConnectable = R"pbdoc(
     Choose whether centrals can connect
 
@@ -273,6 +279,14 @@ void wrap_local(py::module& m) {
                 p.set_advertised_manufacturer_data(company_id, std::move(cpp_data));
             },
             kDocsLocalPeripheralSetAdvertisedManufacturerData)
+        .def(
+            "set_advertised_service_data",
+            [](SimpleBLE::Local::Peripheral& p, SimpleBLE::BluetoothUUID service_uuid, py::object data) {
+                SimpleBLE::ByteArray cpp_data = to_byte_array(data);
+                py::gil_scoped_release release;
+                p.set_advertised_service_data(std::move(service_uuid), std::move(cpp_data));
+            },
+            py::arg("service_uuid"), py::arg("data"), kDocsLocalPeripheralSetAdvertisedServiceData)
         .def("set_connectable", &SimpleBLE::Local::Peripheral::set_connectable,
              py::call_guard<py::gil_scoped_release>(), kDocsLocalPeripheralSetConnectable)
         .def("add_service", &SimpleBLE::Local::Peripheral::add_service, py::call_guard<py::gil_scoped_release>(),

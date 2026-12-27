@@ -90,6 +90,11 @@ host.on('clientConected', () => {});
 await localValue.setReadHandler(async () => new Uint8Array([1]));
 // @ts-expect-error Read handlers return bytes.
 await localValue.setReadHandler(() => 'text');
+host.setAdvertisedServiceData('service', new Uint8Array([1]));
+// @ts-expect-error Service data requires a UUID string.
+host.setAdvertisedServiceData(1, Buffer.alloc(0));
+// @ts-expect-error Service data must be bytes.
+host.setAdvertisedServiceData('service', [1]);
 host.setAdvertisementLocalName('Name');
 host.setAdvertisementLocalName(null);
 await host.start();

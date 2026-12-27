@@ -148,6 +148,12 @@ void PeripheralAndroid::set_advertised_manufacturer_data(uint16_t company_id, By
     _advertised_manufacturer_data[company_id] = std::move(data);
 }
 
+void PeripheralAndroid::set_advertised_service_data(BluetoothUUID service_uuid, ByteArray data) {
+    std::scoped_lock lock(_lifecycle_mutex);
+    _ensure_mutable();
+    _advertised_service_data[std::move(service_uuid)] = std::move(data);
+}
+
 void PeripheralAndroid::set_connectable(bool connectable) {
     std::scoped_lock lock(_lifecycle_mutex);
     _ensure_mutable();
@@ -228,10 +234,18 @@ void PeripheralAndroid::start() {
         for (const auto& [company_id, bytes] : _advertised_manufacturer_data) {
             data_builder.addManufacturerData(company_id, bytes);
         }
-        auto data = data_builder.build();
 
+        // A 128-bit UUID and its service data cannot share a 31-byte legacy packet. Use the scan response
+        // instead of the device name when needed. Beacons must carry service data in the primary packet.
         Android::AdvertiseData::Builder response_builder;
-        response_builder.setIncludeDeviceName(true);
+        const bool use_response = _connectable && !_advertised_service_data.empty() &&
+                                  (!service_uuids.empty() || !_advertised_manufacturer_data.empty());
+        auto& service_data_builder = use_response ? response_builder : data_builder;
+        for (const auto& [uuid, bytes] : _advertised_service_data) {
+            service_data_builder.addServiceData(Android::ParcelUUID(Android::UUID::fromString(uuid)), bytes);
+        }
+        response_builder.setIncludeDeviceName(!use_response);
+        auto data = data_builder.build();
         auto scan_response = response_builder.build();
 
         auto settings = Android::AdvertiseSettings::Builder()

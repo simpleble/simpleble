@@ -50,6 +50,10 @@ impl InnerLocalPeripheral {
         call(|error| self.internal.set_advertised_manufacturer_data(company_id, data, error))
     }
 
+    fn set_advertised_service_data(&self, service_uuid: &str, data: &[u8]) -> Result<(), Error> {
+        call(|error| self.internal.set_advertised_service_data(service_uuid, data, error))
+    }
+
     fn set_connectable(&self, connectable: bool) -> Result<(), Error> {
         call(|error| self.internal.set_connectable(connectable, error))
     }
@@ -149,6 +153,13 @@ impl LocalPeripheral {
     /// Setting data for the same company identifier again replaces it.
     pub fn set_advertised_manufacturer_data(&self, company_id: u16, data: &[u8]) -> Result<(), Error> {
         self.inner.set_advertised_manufacturer_data(company_id, data)
+    }
+
+    /// Adds service data to the advertisement.
+    ///
+    /// Setting data for the same service UUID again replaces it.
+    pub fn set_advertised_service_data(&self, service_uuid: &str, data: &[u8]) -> Result<(), Error> {
+        self.inner.set_advertised_service_data(service_uuid, data)
     }
 
     /// Chooses whether centrals can connect. Local peripherals are connectable by default.

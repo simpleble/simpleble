@@ -27,6 +27,8 @@ test('a local peripheral keeps one object per native object and converts its cha
   service = host.addService(SERVICE);
   value = service.addCharacteristic(VALUE, ['read', 'writeRequest', 'notify']);
   await value.setValue(bytes(0x00, 0xff));
+  host.setAdvertisedServiceData(SERVICE, bytes(0x01));
+  host.setAdvertisedServiceData(SERVICE, bytes(0x00, 0x80, 0xff));
   await host.start();
 
   assert.ok(service instanceof LocalService && value instanceof LocalCharacteristic);
@@ -41,7 +43,7 @@ test('a local peripheral keeps one object per native object and converts its cha
   assert.equal(await host.isAdvertising(), true);
 });
 
-test('central operations reach the local events', async () => {
+test('a scan returns the latest advertised data for the service UUID', async () => {
   const found = new Promise<Peripheral>(resolve => {
     adapter.on('scanFound', peripheral => peripheral.identifier() === 'Plain Adapter Peripheral' && resolve(peripheral));
   });
@@ -50,6 +52,13 @@ test('central operations reach the local events', async () => {
   await adapter.scanStop();
   adapter.removeAllListeners();
 
+  const services = peer.services();
+  assert.equal(services.length, 1);
+  assert.equal(services[0].uuid, SERVICE);
+  assert.deepEqual(services[0].data, bytes(0x00, 0x80, 0xff));
+});
+
+test('central operations reach the local events', async () => {
   const connected = once(host, 'clientConnected');
   await peer.connect();
   const [address] = await within(connected);

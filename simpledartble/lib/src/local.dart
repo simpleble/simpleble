@@ -97,6 +97,19 @@ final class LocalPeripheral {
     );
   }
 
+  /// Advertises [data] for the service UUID [service].
+  void setAdvertisedServiceData(String service, Uint8List data) => using(
+    (arena) => check(
+      (error) => simpleble_local_peripheral_set_advertised_service_data(
+        _pointer,
+        nativeUuid(service, arena),
+        nativeBytes(data, arena),
+        data.length,
+        error,
+      ),
+    ),
+  );
+
   /// Chooses whether centrals can connect. Local peripherals are connectable by default.
   void setConnectable(bool connectable) =>
       check((error) => simpleble_local_peripheral_set_connectable(_pointer, connectable, error));

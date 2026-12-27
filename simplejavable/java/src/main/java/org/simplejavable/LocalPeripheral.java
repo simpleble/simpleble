@@ -89,6 +89,16 @@ public class LocalPeripheral {
     }
 
     /**
+     * Sets the advertised data for a service UUID, replacing any previous data for that UUID. Call before {@link #start()}.
+     * @param serviceUuid The service UUID.
+     * @param data The service data.
+     */
+    public void setAdvertisedServiceData(BluetoothUUID serviceUuid, byte[] data) {
+        nativeSetAdvertisedServiceData(instanceId, Objects.requireNonNull(serviceUuid, "serviceUuid").toString(),
+            Objects.requireNonNull(data, "data"));
+    }
+
+    /**
      * Chooses whether centrals can connect. Local peripherals are connectable by default. Call before {@link #start()}.
      * @param connectable Whether centrals can connect.
      */
@@ -165,6 +175,7 @@ public class LocalPeripheral {
     private native void nativeRegister(long peripheralId, Callback callback);
     private native void nativeAddAdvertisedService(long peripheralId, String[] serviceUuids);
     private native void nativeSetAdvertisedManufacturerData(long peripheralId, int companyId, byte[] data);
+    private native void nativeSetAdvertisedServiceData(long peripheralId, String serviceUuid, byte[] data);
     private native void nativeSetConnectable(long peripheralId, boolean connectable);
     private native long nativeAddService(long peripheralId, String uuid);
     private native void nativeRemoveAllServices(long peripheralId);

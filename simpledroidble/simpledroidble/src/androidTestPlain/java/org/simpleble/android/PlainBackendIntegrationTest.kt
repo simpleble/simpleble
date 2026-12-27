@@ -17,6 +17,7 @@ import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
@@ -138,6 +139,27 @@ class PlainBackendIntegrationTest {
 
         activePeripheral.disconnect()
         assertTrue(!activePeripheral.isConnected)
+    }
+
+    @Test
+    fun localAdvertisedServiceData() = runBlocking {
+        val activeAdapter = Adapter.getAdapters().single()
+        adapter = activeAdapter
+        val local = activeAdapter.createLocalPeripheral(InstrumentationRegistry.getInstrumentation().targetContext)
+        val serviceUuid = BluetoothUUID("0000fff0-0000-1000-8000-00805f9b34fb")
+        local.setAdvertisedServiceData(serviceUuid, byteArrayOf())
+        local.setAdvertisedServiceData(serviceUuid, byteArrayOf(0x00, 0xff.toByte()))
+        try {
+            local.start()
+            assertThrows(SimpleDroidBleException::class.java) {
+                local.setAdvertisedServiceData(serviceUuid, byteArrayOf())
+            }
+            activeAdapter.scanFor(250)
+            val beacon = activeAdapter.scanGetResults().single { it.identifier == "Plain Adapter Peripheral" }
+            assertEquals(serviceUuid, beacon.services().single().uuid)
+        } finally {
+            local.stop()
+        }
     }
 
     @Test

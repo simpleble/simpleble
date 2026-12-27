@@ -636,6 +636,18 @@ class LocalPeripheral:
         """
         ...
 
+    def set_advertised_service_data(self, service_uuid: str, data: Union[bytes, bytearray, memoryview]) -> None:
+        """
+        Add service data to the advertisement.
+
+        Setting data for the same service UUID again replaces it.
+
+        Args:
+            service_uuid: The service UUID
+            data: The service data
+        """
+        ...
+
     def set_connectable(self, connectable: bool) -> None:
         """
         Choose whether centrals can connect.
