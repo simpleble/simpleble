@@ -14,29 +14,98 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - name: Compute Build Script Hash
+    - name: Generate Hashes
       id: hashes
       shell: bash
+      # NOTE: Pinning libexpat to 2.7.0 and DBus to 1.16.2.
       run: |
-        SCRIPT_HASH="$(sha256sum "$GITHUB_ACTION_PATH/build.sh" | awk '{print $1}')"
-        echo "script_hash=$SCRIPT_HASH" >> "$GITHUB_OUTPUT"
+        EXPAT_HASH=6d4ffe856df497ac2cae33537665c3fec7ec8a00
+        DBUS_HASH=958bf9db2100553bcd2fe2a854e1ebb42e886054
+        {
+          echo "expat_hash=$EXPAT_HASH"
+          echo "dbus_hash=$DBUS_HASH"
+          echo "combined_hash=$EXPAT_HASH-$DBUS_HASH-minimal-v2"
+        } >> "$GITHUB_OUTPUT"
 
     - name: Cache Linux Dependencies
       id: cache-simpleble-linux-deps
       uses: actions/cache@v4
       with:
         path: /tmp/install
-        key: expat-dbus-${{ inputs.os }}-${{ inputs.arch }}-${{ steps.hashes.outputs.script_hash }}
+        key: expat-dbus-${{ inputs.os }}-${{ inputs.arch }}-${{ steps.hashes.outputs.combined_hash }}
 
-    - name: Build Minimal DBus
+    - name: Build Expat
       if: steps.cache-simpleble-linux-deps.outputs.cache-hit != 'true'
       shell: bash
-      run: bash "$GITHUB_ACTION_PATH/build.sh" /tmp/install
+      run: |
+        set -euo pipefail
+        if [[ ! -d "/tmp/expat/.git" ]]; then
+          rm -rf /tmp/expat
+          git clone --no-checkout https://github.com/libexpat/libexpat.git /tmp/expat
+        fi
+        git -C /tmp/expat checkout --force "${{ steps.hashes.outputs.expat_hash }}"
+        cmake -S /tmp/expat/expat -B /tmp/expat/build \
+          -DCMAKE_BUILD_TYPE=Release \
+          -DCMAKE_INSTALL_PREFIX=/tmp/expat-install \
+          -DCMAKE_INSTALL_LIBDIR=lib \
+          -DEXPAT_BUILD_DOCS=OFF \
+          -DEXPAT_BUILD_EXAMPLES=OFF \
+          -DEXPAT_BUILD_TESTS=OFF \
+          -DEXPAT_BUILD_TOOLS=OFF
+        cmake --build /tmp/expat/build --config Release --parallel 4
+        cmake --install /tmp/expat/build --prefix /tmp/expat-install
 
-    - name: Verify Cached Minimal DBus
-      if: steps.cache-simpleble-linux-deps.outputs.cache-hit == 'true'
+    - name: Build DBus
+      if: steps.cache-simpleble-linux-deps.outputs.cache-hit != 'true'
       shell: bash
-      run: bash "$GITHUB_ACTION_PATH/build.sh" /tmp/install --verify-only
+      run: |
+        set -euo pipefail
+        if [[ ! -d "/tmp/dbus/.git" ]]; then
+          rm -rf /tmp/dbus
+          git clone --no-checkout https://gitlab.freedesktop.org/dbus/dbus.git /tmp/dbus
+        fi
+        git -C /tmp/dbus checkout --force "${{ steps.hashes.outputs.dbus_hash }}"
+        cmake -S /tmp/dbus -B /tmp/dbus/build \
+          -DCMAKE_BUILD_TYPE=Release \
+          -DCMAKE_INSTALL_PREFIX=/tmp/install \
+          -DCMAKE_INSTALL_LIBDIR=lib \
+          -DCMAKE_INSTALL_LOCALSTATEDIR=/var \
+          -DCMAKE_INSTALL_RUNSTATEDIR=/run \
+          -DCMAKE_PREFIX_PATH="/tmp/expat-install;/tmp/install" \
+          -DEXPAT_ROOT=/tmp/expat-install \
+          -DDBUS_SESSION_SOCKET_DIR=/tmp \
+          -DDBUS_SYSTEM_BUS_DEFAULT_ADDRESS=unix:path=/run/dbus/system_bus_socket \
+          -DDBUS_BUILD_TESTS=OFF \
+          -DDBUS_DISABLE_ASSERT=ON \
+          -DDBUS_WITH_GLIB=OFF \
+          -DDBUS_BUILD_X11=OFF \
+          -DENABLE_SYSTEMD=OFF
+        cmake --build /tmp/dbus/build --config Release --parallel 4
+        cmake --install /tmp/dbus/build --prefix /tmp/install
+
+    - name: Verify Minimal DBus
+      shell: bash
+      run: |
+        set -euo pipefail
+        DBUS_SO="$(readlink -f /tmp/install/lib/libdbus-1.so.3)"
+        NEEDED="$(readelf -d "$DBUS_SO" | awk -F'[][]' '/\(NEEDED\)/{print $2}')"
+        echo "$NEEDED"
+        while IFS= read -r lib; do
+          case "$lib" in
+            libpthread.so.*|librt.so.*|libc.so.*|ld-linux*.so.*|libdl.so.*|"") ;;
+            *) echo "ERROR: unexpected DT_NEEDED in $DBUS_SO: $lib" >&2; exit 1 ;;
+          esac
+        done <<< "$NEEDED"
+        DBUS_STRINGS="$(strings "$DBUS_SO")"
+        grep -Fxq "unix:path=/run/dbus/system_bus_socket" <<< "$DBUS_STRINGS"
+        if grep -Fq "/tmp/install" <<< "$DBUS_STRINGS"; then
+          echo "ERROR: $DBUS_SO embeds /tmp/install" >&2
+          exit 1
+        fi
+        if compgen -G "/tmp/install/lib/libexpat*" > /dev/null; then
+          echo "ERROR: /tmp/install/lib unexpectedly contains libexpat artifacts" >&2
+          exit 1
+        fi
 
     - name: Export Environment Variables
       shell: bash
