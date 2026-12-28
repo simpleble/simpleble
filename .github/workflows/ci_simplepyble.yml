@@ -74,11 +74,17 @@ jobs:
         env:
           CIBW_BUILD_VERBOSITY: 1
           CIBW_PROJECT_REQUIRES_PYTHON: ">=3.10"
-          CIBW_BEFORE_ALL_LINUX: "yum update -y && yum group install -y \"Development Tools\" && yum install -y dbus-devel"
+          CIBW_BEFORE_ALL_LINUX: "bash {project}/.github/actions/build-dbus-full/build.sh /tmp/install"
+          CIBW_ENVIRONMENT_LINUX: "CMAKE_PREFIX_PATH=/tmp/install"
+          CIBW_REPAIR_WHEEL_COMMAND_LINUX: "LD_LIBRARY_PATH=/tmp/install/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH} auditwheel repair -w {dest_dir} {wheel}"
           CIBW_ARCHS: ${{ matrix.config.arch }}
           CIBW_SKIP: "*musllinux_* cp38-* cp39-* cp314t*"
           CIBW_TEST_SKIP: "*"
           MACOSX_DEPLOYMENT_TARGET: "15.0"
+
+      - name: Verify Linux wheel dependencies
+        if: matrix.config.os == 'linux'
+        run: python3 scripts/verify_linux_wheel.py wheelhouse/*.whl
 
       - name: Upload wheels
         uses: actions/upload-artifact@v4

@@ -61,12 +61,19 @@ runs:
       env:
         CIBW_BUILD_VERBOSITY: ${{ inputs.cibw-build-verbosity }}
         CIBW_PROJECT_REQUIRES_PYTHON: ">=3.10"
-        CIBW_BEFORE_ALL_LINUX: "yum update -y && yum group install -y \"Development Tools\" && yum install -y dbus-devel"
+        CIBW_BEFORE_ALL_LINUX: "bash {project}/.github/actions/build-dbus-full/build.sh /tmp/install"
+        CIBW_ENVIRONMENT_LINUX: "CMAKE_PREFIX_PATH=/tmp/install"
+        CIBW_REPAIR_WHEEL_COMMAND_LINUX: "LD_LIBRARY_PATH=/tmp/install/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH} auditwheel repair -w {dest_dir} {wheel}"
         CIBW_ARCHS_LINUX: x86_64 i686 aarch64
         CIBW_ARCHS_MACOS: x86_64 universal2 arm64
         CIBW_ARCHS_WINDOWS: AMD64 x86
         CIBW_SKIP: ${{ inputs.cibw-skip }}
         MACOSX_DEPLOYMENT_TARGET: ${{ inputs.macosx-deployment-target }}
+
+    - name: Verify Linux wheel dependencies
+      if: runner.os == 'Linux'
+      shell: bash
+      run: python3 scripts/verify_linux_wheel.py wheelhouse/*.whl
 
     - name: Check Packages
       shell: bash
