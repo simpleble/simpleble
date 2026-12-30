@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-22.04, macos-15]
+        runner: [ubuntu-22.04, macos-26]
     runs-on: ${{ matrix.runner }}
     steps:
       - name: Clone Repository
@@ -43,8 +43,8 @@ jobs:
         config:
           - { runner-os: windows-2022, os: windows, architecture: x86, platform: win32, library: 'bin/simplecble.dll', cmake-options: '-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded' }
           - { runner-os: windows-2022, os: windows, architecture: x64, platform: win64, library: 'bin/simplecble.dll', cmake-options: '-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded' }
-          - { runner-os: macos-15, os: macos, architecture: aarch64, platform: macos-arm64, library: 'lib/libsimplecble.dylib', cmake-options: '-DCMAKE_PLATFORM_NO_VERSIONED_SONAME=ON' }
-          - { runner-os: macos-15, os: macos, architecture: x64, platform: macos-x64, library: 'lib/libsimplecble.dylib', cmake-options: '-DCMAKE_PLATFORM_NO_VERSIONED_SONAME=ON' }
+          - { runner-os: macos-26, os: macos, architecture: aarch64, platform: macos-arm64, library: 'lib/libsimplecble.dylib', cmake-options: '-DCMAKE_PLATFORM_NO_VERSIONED_SONAME=ON' }
+          - { runner-os: macos-26, os: macos, architecture: x64, platform: macos-x64, library: 'lib/libsimplecble.dylib', cmake-options: '-DCMAKE_PLATFORM_NO_VERSIONED_SONAME=ON' }
           - { runner-os: ubuntu-22.04, os: linux, architecture: x64, platform: linux-x64, container-image: dockcross/linux-x64, library: 'lib/libsimplecble.so', cmake-options: '-DCMAKE_PLATFORM_NO_VERSIONED_SONAME=ON' }
           - { runner-os: ubuntu-22.04, os: linux, architecture: aarch64, platform: linux-arm64, container-image: dockcross/linux-arm64, library: 'lib/libsimplecble.so', cmake-options: '-DCMAKE_PLATFORM_NO_VERSIONED_SONAME=ON' }
 

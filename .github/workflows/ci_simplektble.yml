@@ -10,7 +10,7 @@ permissions:
 jobs:
   # The shared tests cover the binding layer only, against PLAIN: JNI on the JVM, and the C API on macOS and iOS.
   test-plain:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - name: Clone Repository
         uses: actions/checkout@v4
@@ -39,8 +39,8 @@ jobs:
         config:
           - { runner-os: ubuntu-22.04, os: linux, architecture: x64, container-image: dockcross/linux-x64 }
           - { runner-os: ubuntu-22.04, os: linux, architecture: aarch64, container-image: dockcross/linux-arm64 }
-          - { runner-os: macos-15-intel, os: macos, architecture: x64 }
-          - { runner-os: macos-15, os: macos, architecture: aarch64 }
+          - { runner-os: macos-26-intel, os: macos, architecture: x64 }
+          - { runner-os: macos-26, os: macos, architecture: aarch64 }
           - { runner-os: windows-2022, os: windows, architecture: x64 }
 
     steps:
@@ -86,7 +86,7 @@ jobs:
 
   # Apple targets build only on macOS, so every target is built and published from here.
   build-library:
-    runs-on: macos-15
+    runs-on: macos-26
     needs: build-jni
     steps:
       - name: Clone Repository

@@ -380,7 +380,7 @@ jobs:
   publish-simpleswiftble:
     needs: [publish-release]
     if: github.ref == 'refs/heads/main' || github.event_name == 'release'
-    runs-on: macos-15
+    runs-on: macos-26
     concurrency:
       group: simpleswiftble-distribution
       cancel-in-progress: false
@@ -713,7 +713,7 @@ jobs:
     # NOTE: Only releases publish, as -dev builds on every push used up the Maven Central monthly release limit.
     if: github.event_name == 'release'
     # Apple targets build only on macOS, and every target is published from one build.
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
 
       - name: Clone Repository
