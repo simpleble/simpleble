@@ -62,7 +62,7 @@ skbuild.setup(
     long_description=long_description,
     long_description_content_type="text/markdown",
     license_expression="LicenseRef-NCSL-1.0",
-    license_files=["LICENSE.md"],
+    license_files=["LICENSE.md", "THIRD-PARTY-NOTICES.txt"],
     packages=["simplepyble"],
     package_dir={"": "simplepyble/src"},
     package_data={"simplepyble": ["py.typed", "*.pyi"]},

@@ -6,6 +6,7 @@ include Cargo.toml
 include LICENSE.md
 include README.rst
 include SECURITY.md
+include THIRD-PARTY-NOTICES.txt
 include VERSION
 include cmake/epilogue.cmake
 include cmake/find/FindDBus1.cmake
@@ -34,6 +35,7 @@ include dependencies/internal/include/fmt/printf.h
 include dependencies/internal/include/fmt/ranges.h
 include dependencies/internal/include/fmt/std.h
 include dependencies/internal/include/fmt/xchar.h
+include dependencies/internal/include/nanopb/LICENSE.txt
 include dependencies/internal/include/nanopb/pb.h
 include dependencies/internal/include/nanopb/pb_common.h
 include dependencies/internal/include/nanopb/pb_decode.h

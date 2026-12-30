@@ -2,4 +2,5 @@ build/
 dist/
 prebuilds/
 LICENSE.md
+THIRD-PARTY-NOTICES.txt
 *.tgz

@@ -1,0 +1,284 @@
+================================================================================
+SIMPLEBLE HOST SDK - THIRD-PARTY SOFTWARE NOTICES AND LICENSE INFORMATION
+Supplier: The California Open Source Company LLC
+================================================================================
+
+This file identifies third-party software components incorporated into, linked
+by, or distributed with the SimpleBLE Host SDK. Direct dependency declarations,
+pinned lockfile versions where applicable, and dependency relationships for
+each source revision are recorded in SBOM.cdx.json.
+
+1. SIMPLEBLE FIRST-PARTY LICENSE NOTICE
+--------------------------------------------------------------------------------
+Copyright (c) 2021-2026 The California Open Source Company LLC.
+Public source distributions (v1.5.0+) are licensed under the Noncommercial
+Source License 1.0 (NCSL-1.0). Previously released versions (v0.9.0 through
+v1.4.0) remain under BUSL-1.1. Commercial and operational deployments are
+governed solely by the executed SimpleBLE End User License Agreement (EULA)
+and confirmed commercial Order, which supersede NCSL-1.0 restrictions for the
+licensed configuration.
+
+First-party monorepo libraries maintained by The California Open Source Company
+LLC (SimpleBLE, SimpleCBLE, SimpleBluez, SimpleDBus, SimpleJNI,
+SimpleDroidBridge, kvn utilities, and official language bindings including
+SimplePyBLE, SimpleAIBLE, SimpleRsBLE, SimpleGoBLE, SimpleJSBLE, SimpleRnBLE,
+SimpleDartBLE, SimpleFltBLE, SimpleJavaBLE, SimpleDroidBLE, SimpleKtBLE,
+SimpleSharpBLE, SimpleSwiftBLE, and SimpleDelphiBLE) are governed by the
+applicable SimpleBLE license above. First-party headers
+kvn_safe_callback.hpp, kvn_scheduler.hpp, and kvn_threadrunner.hpp also carry
+SPDX-License-Identifier: MIT notices by Kevin Dewald.
+
+================================================================================
+2. VENDORED THIRD-PARTY COMPONENTS IN SIMPLEBLE CORE (ALL PLATFORMS)
+================================================================================
+
+--------------------------------------------------------------------------------
+Component: {fmt} (header-only C++ formatting library)
+Location:  dependencies/internal/include/fmt/
+Version:   FMT_VERSION 120201 (12.2.1), vendored unmodified from upstream
+           commit 7a3b442edc02cb45dbe60e7eaf2068356eb3f525 (post-12.2.0)
+License:   MIT License (dependencies/internal/include/fmt/LICENSE)
+--------------------------------------------------------------------------------
+Copyright (c) 2012 - present, Victor Zverovich and {fmt} contributors
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+--------------------------------------------------------------------------------
+Component: nanopb (Protocol Buffers for C; compiled for Dongl USB backend)
+Location:  dependencies/internal/include/nanopb/ and dependencies/internal/src/nanopb/
+Version:   Header reports NANOPB_VERSION "nanopb-1.0.0-dev"
+           (generated .pb.{h,c} protocol files report nanopb-0.4.9.1)
+Modifications from upstream:
+           - pb_common.c, pb_decode.c, and pb_encode.c carry manual
+             #include "nanopb/..." path edits (marked in source).
+           - pb_encode.c buf_write() adds a buf != NULL guard before memcpy()
+             (commit d972dc37).
+License:   zlib License (dependencies/internal/include/nanopb/LICENSE.txt),
+           with embedded UTF-8 validation routine under MIT / Markus Kuhn
+           "Short code license"
+--------------------------------------------------------------------------------
+Copyright (c) 2011 Petteri Aimonen <jpa at nanopb.mail.kapsi.fi>
+
+This software is provided 'as-is', without any express or
+implied warranty. In no event will the authors be held liable
+for any damages arising from the use of this software.
+
+Permission is granted to anyone to use this software for any
+purpose, including commercial applications, and to alter it and
+redistribute it freely, subject to the following restrictions:
+
+1. The origin of this software must not be misrepresented; you
+   must not claim that you wrote the original software. If you use
+   this software in a product, an acknowledgment in the product
+   documentation would be appreciated but is not required.
+
+2. Altered source versions must be plainly marked as such, and
+   must not be misrepresented as being the original software.
+
+3. This notice may not be removed or altered from any source
+   distribution.
+
+Embedded UTF-8 validation notice (pb_common.c, guarded by #ifdef PB_VALIDATE_UTF8,
+not enabled in default builds):
+  Original copyright: Markus Kuhn <http://www.cl.cam.ac.uk/~mgk25/> 2005-03-30
+  Licensed under "Short code license", permitting use under the MIT License
+  or any compatible license.
+
+================================================================================
+2B. COMPILED HEADER DEPENDENCIES IN OFFICIAL BINARY BINDINGS
+================================================================================
+The following third-party header-only libraries are compiled into specific
+official language-binding binaries (not into the standalone C++/C core):
+
+--------------------------------------------------------------------------------
+Component: pybind11 (compiled into SimplePyBLE _simplepyble native extension)
+Declared:  pyproject.toml (pybind11 >=3.1)
+License:   BSD-3-Clause
+--------------------------------------------------------------------------------
+Copyright (c) 2016 Wenzel Jakob <wenzel.jakob@epfl.ch>, All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors
+   may be used to endorse or promote products derived from this software
+   without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+--------------------------------------------------------------------------------
+Component: node-addon-api (compiled into SimpleJSBLE simplejsble.node addon)
+Declared:  simplejsble/package.json (devDependencies) and package-lock.json
+License:   MIT License
+--------------------------------------------------------------------------------
+Copyright (c) 2017 [Node.js API collaborators](https://github.com/nodejs/node-addon-api#collaborators)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+3. PLATFORM-SPECIFIC LINKED DEPENDENCIES (LINUX ONLY)
+================================================================================
+Windows, macOS, iOS, Mac Catalyst, and Android builds link only native
+operating-system SDK frameworks/libraries (Windows: WinRT and setupapi;
+macOS: Foundation, CoreBluetooth, ObjC, IOBluetooth, and IOKit;
+iOS and Mac Catalyst: Foundation, CoreBluetooth, and ObjC;
+Android NDK: android, nativehelper, and log).
+
+Linux builds additionally link the following third-party library:
+
+--------------------------------------------------------------------------------
+Component: D-Bus (libdbus-1)
+Version:   Not bundled in official Linux Python wheels (simplepyble), npm
+           prebuilds (simplejsble), pub.dev prebuilds (simpledartble), or
+           native Linux shared libraries: those artifacts dynamically link the
+           host system libdbus-1.so.3 at runtime (auditwheel repair --exclude
+           libdbus-1.so.3 for simplepyble).
+           Native Linux CI (.github/actions/build-dbus-full/action.yml) pins
+           link-time source builds for native libraries to D-Bus 1.16.2
+           (commit 958bf9db2100553bcd2fe2a854e1ebb42e886054); Python and Node
+           CI builds link distro-provided dbus-devel. Runtime host versions
+           depend on the target Linux distribution.
+License:   Dual-licensed under Academic Free License version 2.1 (AFL-2.1)
+           OR GNU General Public License version 2.0 or later (GPL-2.0-or-later),
+           plus file-specific permissive notices compiled into libdbus-1 when
+           redistributed:
+           - dbus/dbus-hash.c: (AFL-2.1 OR GPL-2.0-or-later) AND TCL
+             (requires verbatim Tcl license notice if libdbus-1 is redistributed)
+           - dbus/dbus-sha.c: (AFL-2.1 OR GPL-2.0-or-later) AND
+             LicenseRef-pycrypto-orig (SHA-1 authentication routine, not
+             confidentiality encryption; Copyright (C) 1995, A.M. Kuchling)
+ELECTION:  WHERE APPLICABLE, THE CALIFORNIA OPEN SOURCE COMPANY LLC ELECTS TO
+           USE, LINK, AND DISTRIBUTE LIBDBUS-1 EXCLUSIVELY UNDER THE ACADEMIC
+           FREE LICENSE VERSION 2.1 (AFL-2.1), AND NOT UNDER THE GPL.
+--------------------------------------------------------------------------------
+Upstream repository: https://gitlab.freedesktop.org/dbus/dbus
+Full AFL-2.1 license text: https://opensource.org/license/afl-2-1-php
+Note: If any future binary release bundle redistributes libdbus-1 directly, it
+must include the full verbatim AFL-2.1 text, D-Bus COPYING file, verbatim Tcl
+notice from dbus/dbus-hash.c, and A.M. Kuchling notice from dbus/dbus-sha.c.
+
+--------------------------------------------------------------------------------
+Component: Expat (libexpat; build-time XML parser used by dbus-daemon only)
+Version:   Pinned in .github/actions/build-dbus-full/action.yml to 2.7.0
+           (commit 6d4ffe856df497ac2cae33537665c3fec7ec8a00) for build-time
+           D-Bus builds; not linked by libdbus-1.so.3 or bundled in release
+           artifacts.
+License:   MIT License
+--------------------------------------------------------------------------------
+Upstream repository: https://github.com/libexpat/libexpat
+Copyright (c) 1998-2000 Thai Open Source Software Center Ltd and Clark Cooper
+Copyright (c) 2001-2022 Expat maintainers
+Licensed under the MIT License (same permissive terms as Section 2 above).
+
+NOTE ON LINUX PYTHON WHEELS (simplepyble):
+- Official v1.5.2+ manylinux wheels pass --exclude libdbus-1.so.3 to auditwheel
+  repair, matching simplejsble and simpledartble.
+- scripts/verify_linux_wheel.py fails closed in CI if simplepyble.libs/ is
+  non-empty, if any extra .so file is present, if DT_NEEDED is outside the
+  system allowlist (including libdbus-1.so.3), if RPATH/RUNPATH contains /tmp/,
+  or if auditwheel.cdx.json contains forbidden entries.
+- Historical v1.5.1 manylinux wheels bundled transitive container libraries
+  (including libdbus-1, libsystemd, and libgcrypt) in simplepyble.libs/. That
+  behavior was removed after v1.5.1.
+
+================================================================================
+4. DIRECT THIRD-PARTY DEPENDENCIES BY LANGUAGE BINDING (PERMISSIVE ONLY)
+================================================================================
+The list below summarizes direct third-party dependencies declared by official
+SimpleBLE language bindings (pinned versions where locked and dependency
+relationships are recorded in SBOM.cdx.json):
+
+- SimpleBLE (C++):        Core only (Section 2 + Section 3 on Linux).
+- SimpleCBLE (C):         Wraps SimpleBLE core (no additional third-party deps).
+- SimplePyBLE (Python):   Runtime: no Python package dependencies; Linux
+                          requires host libdbus-1.so.3.
+                          Compiled header / build-time (pyproject.toml):
+                          pybind11 >=3.1 (BSD-3-Clause), scikit-build (MIT),
+                          setuptools >=77 (MIT), cmake >=3.21, ninja.
+- SimpleAIBLE (Python):   simplepyble (SimpleBLE; unpinned in
+                          simpleaible/pyproject.toml), fastmcp (Apache-2.0),
+                          fastapi (MIT), uvicorn (BSD-3-Clause),
+                          pydantic (MIT).
+- SimpleSharpBLE (.NET):  No external NuGet package dependencies.
+- SimpleJavaBLE (Java):   No external runtime Maven dependencies.
+- SimpleDroidBLE (Kotlin): androidx.core:core-ktx (Apache-2.0),
+                          org.jetbrains.kotlinx:kotlinx-coroutines-core
+                          (Apache-2.0), org.simpleble:simpledroidbridge
+                          (SimpleBLE).
+- SimpleKtBLE (KMP):      org.jetbrains.kotlinx:kotlinx-coroutines-core
+                          (Apache-2.0), org.jetbrains.kotlinx:atomicfu
+                          (Apache-2.0), androidx.core:core-ktx (Apache-2.0),
+                          androidx.startup:startup-runtime (Apache-2.0), and
+                          org.simpleble:simplektble-android-native (embeds
+                          simpledroidbridge sources; SimpleBLE).
+- SimpleRsBLE (Rust):     Runtime: cxx (MIT OR Apache-2.0), tokio (MIT),
+                          tokio-stream (MIT), futures (MIT OR Apache-2.0).
+                          Build-deps: cmake, cxx-build (MIT OR Apache-2.0).
+- SimpleGoBLE (Go):       github.com/ebitengine/purego (Apache-2.0).
+- SimpleJSBLE (Node.js):  Runtime: none.
+                          Compiled header / build-time: node-addon-api (MIT).
+                          Dev/build: cmake-js (MIT), typescript (Apache-2.0),
+                          @types/node (MIT).
+- SimpleRnBLE (RN):       Peer deps: react-native (MIT),
+                          react-native-nitro-modules (MIT).
+                          Android host dep: com.facebook.react:react-android
+                          (MIT, provided by host React Native app).
+                          Dev/build: nitrogen (MIT), typescript (Apache-2.0),
+                          @types/react (MIT).
+- SimpleDartBLE (Dart):   code_assets, ffi, hooks, meta (all BSD-3-Clause).
+- SimpleFltBLE (Flutter): Flutter SDK (BSD-3-Clause), simpledartble (SimpleBLE).
+- SimpleSwiftBLE (Swift): Apple OS frameworks only (no external SPM packages).
+- SimpleDelphiBLE:        No external runtime package dependencies.
+
+================================================================================
+END OF THIRD-PARTY NOTICES
+================================================================================

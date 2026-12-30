@@ -17,6 +17,7 @@ if (missing.length > 0) {
 }
 
 copyFileSync(join(root, '..', 'LICENSE.md'), join(root, 'LICENSE.md'));
+copyFileSync(join(root, '..', 'THIRD-PARTY-NOTICES.txt'), join(root, 'THIRD-PARTY-NOTICES.txt'));
 
 rmSync(join(root, 'dist'), { recursive: true, force: true });
 const tsc = spawnSync(process.execPath, [require.resolve('typescript/bin/tsc'), '-p', 'tsconfig.json'], {

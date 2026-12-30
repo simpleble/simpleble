@@ -164,20 +164,78 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
 
+      - name: Clone Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Add Version Suffix
+        uses: ./.github/actions/setup-version
+
       - name: "Download all artifacts"
         uses: actions/download-artifact@v4
         with:
-          path: artifacts
-          merge-multiple: true
+          path: ${{ runner.temp }}/artifacts-raw
+          merge-multiple: false
+
+      - name: Stage release artifacts, third-party notices, and CycloneDX SBOM
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf artifacts
+          mkdir -p artifacts
+          test -d "$RUNNER_TEMP/artifacts-raw"
+          find "$RUNNER_TEMP/artifacts-raw" -type f -print0 | sort -z > "$RUNNER_TEMP/artifact-files.list"
+          staged_count=0
+          while IFS= read -r -d '' file; do
+            rel="${file#"$RUNNER_TEMP"/artifacts-raw/}"
+            top="${rel%%/*}"
+            case "$top" in
+              report|libsimplejavable_*|libsimplektble-jni_*)
+                echo "Skipping non-release/intermediate artifact: $rel"
+                continue
+                ;;
+            esac
+            base="$(basename "$file")"
+            case "$base" in
+              SHA256SUMS|THIRD-PARTY-NOTICES.txt|SBOM.cdx.json)
+                echo "::error::Downloaded artifact collides with reserved metadata file: $rel"
+                exit 1
+                ;;
+            esac
+            if [[ -e "artifacts/$base" ]]; then
+              echo "::error::Duplicate release asset basename detected: $base (from $rel)"
+              exit 1
+            fi
+            cp -- "$file" "artifacts/$base"
+            staged_count=$((staged_count + 1))
+          done < "$RUNNER_TEMP/artifact-files.list"
+          if (( staged_count == 0 )); then
+            echo "::error::No release payload artifacts were staged from $RUNNER_TEMP/artifacts-raw."
+            exit 1
+          fi
+          echo "Staged $staged_count release payload artifact(s)."
+          cp THIRD-PARTY-NOTICES.txt artifacts/THIRD-PARTY-NOTICES.txt
+          python3 scripts/generate_sbom.py --version "$VERSION" --commit "$GITHUB_SHA" --output artifacts/SBOM.cdx.json
 
       - name: List all artifacts
         run: find artifacts -type f -ls | sort
 
       # Each line names an asset by the file name the release shows it with.
       - name: Write checksums
+        shell: bash
         run: |
+          set -euo pipefail
           find artifacts -type f -exec sha256sum {} + | sed 's|  .*/|  |' | sort -k 2 > "$RUNNER_TEMP/SHA256SUMS"
           mv "$RUNNER_TEMP/SHA256SUMS" artifacts/SHA256SUMS
+          (cd artifacts && sha256sum -c SHA256SUMS > /dev/null)
+          grep -q '  THIRD-PARTY-NOTICES\.txt$' artifacts/SHA256SUMS
+          grep -q '  SBOM\.cdx\.json$' artifacts/SHA256SUMS
+          if grep -q '  SHA256SUMS$' artifacts/SHA256SUMS; then
+            echo "::error::SHA256SUMS must not hash itself."
+            exit 1
+          fi
           cat artifacts/SHA256SUMS
 
       - name: Upload artifacts to release

@@ -8,3 +8,12 @@ The internal fmt headers are vendored unmodified from fmt's main branch, after
 https://github.com/fmtlib/fmt/tree/7a3b442edc02cb45dbe60e7eaf2068356eb3f525/include/fmt
 Upstream commit: 7a3b442edc02cb45dbe60e7eaf2068356eb3f525.
 The upstream license is retained in internal/include/fmt/LICENSE.
+
+The internal nanopb headers and sources (internal/include/nanopb/ and
+internal/src/nanopb/) report NANOPB_VERSION "nanopb-1.0.0-dev" and are
+licensed under the zlib License (retained in internal/include/nanopb/LICENSE.txt).
+pb_common.c also carries Markus Kuhn's UTF-8 validation routine (2005-03-30,
+guarded by #ifdef PB_VALIDATE_UTF8, MIT / "Short code license").
+Local modifications include changed #include "nanopb/..." paths marked inline
+in pb_common.c, pb_decode.c, and pb_encode.c, plus a buf != NULL guard before
+memcpy in pb_encode.c buf_write() (commit d972dc37, not marked inline).

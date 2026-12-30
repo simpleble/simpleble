@@ -39,7 +39,8 @@
   "files": [
     "dist",
     "prebuilds",
-    "LICENSE.md"
+    "LICENSE.md",
+    "THIRD-PARTY-NOTICES.txt"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
